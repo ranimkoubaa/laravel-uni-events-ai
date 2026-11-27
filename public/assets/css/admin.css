@@ -1,0 +1,996 @@
+/*
+ * IIT Events - interface d'administration
+ * Tableau de bord administrateur et organisateur : bleu et blanc.
+ */
+
+.admin-body {
+    background: #f5f8fc;
+    color: #182a46;
+    font-family: "Work Sans", sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Structure ---------- */
+.admin-shell {
+    min-height: 100vh;
+}
+
+.admin-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 262px;
+    background: #ffffff;
+    border-right: 1px solid #dce6f4;
+    display: flex;
+    flex-direction: column;
+    z-index: 1040;
+    transition: transform .3s ease;
+}
+
+.admin-brand {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 20px 20px 18px;
+    border-bottom: 1px solid #e8eff9;
+}
+
+.admin-brand a {
+    display: inline-flex;
+    align-items: center;
+}
+
+.admin-sidebar-close {
+    display: none;
+    border: 0;
+    background: #eef4fc;
+    color: #1e4b9a;
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    font-size: 19px;
+    align-items: center;
+    justify-content: center;
+}
+
+.admin-nav {
+    flex: 1;
+    overflow-y: auto;
+    padding: 14px 12px 24px;
+}
+
+.admin-nav-label {
+    display: block;
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: .13em;
+    color: #7f91a9;
+    font-weight: 700;
+    padding: 16px 12px 7px;
+}
+
+.admin-nav-label:first-child {
+    padding-top: 4px;
+}
+
+.admin-nav a {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 10px 12px;
+    border-radius: 9px;
+    color: #3c4d64;
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 2px;
+    transition: background .18s, color .18s;
+}
+
+.admin-nav a i {
+    width: 19px;
+    font-size: 16px;
+    text-align: center;
+    color: #8497b0;
+    transition: color .18s;
+}
+
+.admin-nav a:hover {
+    background: #eef4fc;
+    color: #1e4b9a;
+}
+
+.admin-nav a:hover i {
+    color: #1e4b9a;
+}
+
+.admin-nav a.active {
+    background: #eef4fc;
+    color: #1e4b9a;
+    font-weight: 600;
+    box-shadow: inset 3px 0 0 #1e4b9a;
+}
+
+.admin-nav a.active i {
+    color: #1e4b9a;
+}
+
+.admin-nav-count {
+    margin-left: auto;
+    min-width: 22px;
+    height: 22px;
+    border-radius: 20px;
+    background: #1e4b9a;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 6px;
+}
+
+.admin-sidebar-footer {
+    padding: 14px 20px;
+    border-top: 1px solid #e8eff9;
+    font-size: 11.5px;
+    color: #7f91a9;
+    text-align: center;
+    letter-spacing: .02em;
+}
+
+.admin-main {
+    margin-left: 262px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.admin-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+    background: #ffffff;
+    border-bottom: 1px solid #dce6f4;
+    padding: 12px 28px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.admin-burger {
+    display: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    border: 1px solid #dce6f4;
+    background: #ffffff;
+    color: #182a46;
+    font-size: 20px;
+    align-items: center;
+    justify-content: center;
+}
+
+.admin-topbar-title {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.25;
+}
+
+.admin-topbar-title strong {
+    font-size: 17px;
+    font-weight: 700;
+    color: #182a46;
+}
+
+.admin-topbar-title span {
+    font-size: 12px;
+    color: #71829a;
+}
+
+.admin-topbar-actions {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.admin-topbar-btn {
+    position: relative;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    border: 1px solid #dce6f4;
+    background: #ffffff;
+    color: #50627a;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    transition: all .18s;
+}
+
+.admin-topbar-btn:hover {
+    background: #eef4fc;
+    border-color: #dbe8f8;
+    color: #1e4b9a;
+}
+
+.admin-topbar-count {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    min-width: 18px;
+    height: 18px;
+    border-radius: 20px;
+    background: #1e4b9a;
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 5px;
+}
+
+.admin-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-left: 12px;
+    margin-left: 4px;
+    border-left: 1px solid #dce6f4;
+}
+
+.admin-user-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #dbe8f8;
+    color: #173a73;
+    font-weight: 700;
+    font-size: 15px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+}
+
+.admin-user-info {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.25;
+}
+
+.admin-user-info strong {
+    font-size: 13.5px;
+    color: #182a46;
+    font-weight: 600;
+}
+
+.admin-user-info small {
+    font-size: 11px;
+    color: #71829a;
+    text-transform: capitalize;
+}
+
+.admin-user-link {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #7f91a9;
+    font-size: 16px;
+}
+
+.admin-user-link:hover {
+    background: #eef4fc;
+    color: #1e4b9a;
+}
+
+.admin-content {
+    flex: 1;
+    padding: 28px;
+    width: 100%;
+    max-width: 1500px;
+}
+
+.admin-footer {
+    border-top: 1px solid #dce6f4;
+    padding: 16px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    color: #71829a;
+}
+
+.admin-footer strong {
+    color: #1e4b9a;
+}
+
+.admin-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(24, 42, 70, .45);
+    z-index: 1035;
+}
+
+/* ---------- En-tête de page ---------- */
+.admin-page-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+}
+
+.admin-page-head h2 {
+    font-size: 23px;
+    font-weight: 700;
+    margin: 0;
+    color: #182a46;
+}
+
+.admin-page-head p {
+    margin: 5px 0 0;
+    color: #5d6f88;
+    font-size: 13.5px;
+}
+
+.admin-page-head .d-flex {
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+/* ---------- Boutons ---------- */
+.admin-body .primary-btn,
+.admin-login-body .primary-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 10px 22px;
+    border: 0;
+    border-radius: 50px;
+    background: linear-gradient(120deg, #7fa8d8 0%, #173f80 100%);
+    color: #ffffff;
+    font-size: 13.5px;
+    font-weight: 600;
+    line-height: 1.3;
+    cursor: pointer;
+    transition: opacity .18s, transform .18s;
+}
+
+.admin-body .primary-btn:hover,
+.admin-login-body .primary-btn:hover {
+    color: #ffffff;
+    opacity: .92;
+}
+
+.admin-body .iit-btn-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 10px 22px;
+    border-radius: 50px;
+    border: 1px solid #dbe8f8;
+    background: #ffffff;
+    color: #1e4b9a;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.admin-body .iit-btn-outline:hover {
+    background: #eef4fc;
+    color: #173f80;
+}
+
+.admin-body .btn {
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.admin-body .btn-primary {
+    background: linear-gradient(120deg, #7fa8d8 0%, #173f80 100%);
+    border-color: transparent;
+}
+
+.admin-body .btn-secondary {
+    background: #ffffff;
+    border: 1px solid #dce6f4;
+    color: #3c4d64;
+}
+
+/* ---------- Cartes ---------- */
+.admin-card {
+    background: #ffffff;
+    border: 1px solid #dce6f4;
+    border-radius: 14px;
+    padding: 22px;
+    box-shadow: 0 8px 26px rgba(24, 42, 70, .04);
+    margin-bottom: 22px;
+}
+
+.admin-card-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #182a46;
+    margin-bottom: 16px;
+}
+
+.admin-card-title a {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #1e4b9a;
+}
+
+.admin-form-card {
+    background: #ffffff;
+    border: 1px solid #dce6f4;
+    border-radius: 14px;
+    padding: 26px;
+    box-shadow: 0 8px 26px rgba(24, 42, 70, .04);
+    margin-bottom: 22px;
+}
+
+/* ---------- Statistiques ---------- */
+.admin-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 26px;
+}
+
+.admin-stat {
+    background: #ffffff;
+    border: 1px solid #dce6f4;
+    border-radius: 14px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0 8px 26px rgba(24, 42, 70, .04);
+}
+
+.admin-stat .admin-stat-icon {
+    width: 48px;
+    height: 48px;
+    flex: 0 0 auto;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    color: #1e4b9a;
+    background: #eef4fc;
+}
+
+.admin-stat strong {
+    display: block;
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.1;
+    color: #182a46;
+}
+
+.admin-stat span {
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: .07em;
+    color: #71829a;
+    font-weight: 600;
+}
+
+/* ---------- Tableaux ---------- */
+.admin-table {
+    width: 100%;
+    margin: 0;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.admin-table thead th {
+    border: 0;
+    border-bottom: 1px solid #dce6f4;
+    background: #fafcfe;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .07em;
+    color: #71829a;
+    font-weight: 700;
+    padding: 11px 12px;
+    white-space: nowrap;
+}
+
+.admin-table tbody td {
+    border: 0;
+    border-bottom: 1px solid #e8eff9;
+    padding: 12px;
+    font-size: 13.5px;
+    color: #2f4057;
+    vertical-align: middle;
+}
+
+.admin-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.admin-table tbody tr:hover {
+    background: #fafcfe;
+}
+
+.admin-table .thumb {
+    width: 54px;
+    height: 40px;
+    object-fit: cover;
+    border-radius: 7px;
+}
+
+.admin-table .avatar {
+    width: 42px;
+    height: 42px;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.table-responsive {
+    border-radius: 12px;
+}
+
+/* ---------- Actions ---------- */
+.admin-actions {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+
+.admin-icon-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #dce6f4;
+    background: #ffffff;
+    color: #50627a;
+    font-size: 12.5px;
+    padding: 0;
+    cursor: pointer;
+    transition: all .18s;
+}
+
+.admin-icon-btn:hover {
+    border-color: #dbe8f8;
+    background: #eef4fc;
+    color: #1e4b9a;
+}
+
+.admin-icon-btn.danger:hover {
+    background: #eaf2fd;
+    border-color: #dbe8f8;
+    color: #163a78;
+}
+
+/* ---------- Étiquettes ---------- */
+.admin-badge {
+    display: inline-block;
+    padding: 3px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #ffffff;
+    background: #1e4b9a;
+}
+
+.admin-tabs {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+}
+
+.admin-tabs a {
+    padding: 7px 16px;
+    border-radius: 30px;
+    background: #ffffff;
+    border: 1px solid #dce6f4;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #50627a;
+}
+
+.admin-tabs a:hover {
+    border-color: #dbe8f8;
+    color: #1e4b9a;
+}
+
+.admin-tabs a.active {
+    background: #eef4fc;
+    border-color: #dbe8f8;
+    color: #1e4b9a;
+}
+
+/* ---------- Barre de filtres ---------- */
+.admin-toolbar {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: flex-end;
+}
+
+.admin-toolbar .form-group {
+    margin-bottom: 0;
+}
+
+.admin-toolbar .form-control {
+    height: 42px;
+    border-radius: 9px;
+    border: 1px solid #dce6f4;
+    background: #fafcfe;
+    font-size: 13px;
+    min-width: 170px;
+    color: #182a46;
+}
+
+.admin-toolbar .form-control:focus {
+    border-color: #1e4b9a;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(30, 75, 154, .08);
+}
+
+/* ---------- Formulaires ---------- */
+.admin-body .iit-form label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #2f4057;
+    margin-bottom: 6px;
+}
+
+.admin-body .iit-form .form-control,
+.admin-body .admin-form-card .form-control {
+    border: 1px solid #dce6f4;
+    background: #fafcfe;
+    border-radius: 9px;
+    font-size: 13.5px;
+    color: #182a46;
+    padding: 10px 13px;
+    height: auto;
+    box-shadow: none;
+    transition: border .18s, background .18s;
+}
+
+.admin-body .iit-form .form-control:focus,
+.admin-body .admin-form-card .form-control:focus {
+    border-color: #1e4b9a;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(30, 75, 154, .08);
+}
+
+.admin-body .iit-form .form-control.is-invalid,
+.admin-body .admin-form-card .form-control.is-invalid {
+    border-color: #5a86c4;
+}
+
+.admin-body .iit-form .invalid-feedback,
+.admin-body .iit-help {
+    font-size: 12px;
+    color: #71829a;
+}
+
+.admin-body .iit-form .invalid-feedback {
+    color: #1a3f82;
+}
+
+.admin-body .iit-form-section-title {
+    font-size: 15px;
+    font-weight: 700;
+    margin: 6px 0 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #e8eff9;
+    color: #182a46;
+}
+
+.admin-check {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    font-size: 13.5px;
+    color: #2f4057;
+    margin-bottom: 10px;
+}
+
+.admin-check input {
+    margin-top: 3px;
+    accent-color: #1e4b9a;
+}
+
+/* ---------- Détails ---------- */
+.admin-detail-label {
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    color: #71829a;
+    font-weight: 700;
+    margin-bottom: 3px;
+}
+
+.admin-detail-value {
+    font-size: 14px;
+    color: #182a46;
+    margin-bottom: 14px;
+    word-break: break-word;
+}
+
+/* ---------- États vides ---------- */
+.admin-empty {
+    text-align: center;
+    padding: 38px 16px;
+    color: #5d6f88;
+    font-size: 13.5px;
+}
+
+.admin-empty i {
+    display: block;
+    font-size: 36px;
+    color: #cbd8e9;
+    margin-bottom: 12px;
+}
+
+/* ---------- Page de connexion admin ---------- */
+.admin-login-body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 28px 18px;
+    background: #f5f8fc;
+    font-family: "Work Sans", sans-serif;
+}
+
+.admin-login-card {
+    width: min(420px, 100%);
+    background: #ffffff;
+    border: 1px solid #dce6f4;
+    border-radius: 10px;
+    box-shadow: 0 14px 42px rgba(24, 42, 70, .08);
+    padding: 32px 30px 28px;
+}
+
+.admin-login-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 26px;
+    text-align: center;
+}
+
+.admin-login-brand .iit-official-logo img {
+    height: 52px;
+}
+
+.admin-login-brand .iit-badge-role {
+    display: inline-block;
+    color: #1e4b9a;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+}
+
+.admin-login-card h1 {
+    font-size: 21px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 6px;
+    color: #182a46;
+}
+
+.admin-login-card .admin-login-sub {
+    text-align: center;
+    color: #5d6f88;
+    font-size: 13px;
+    margin-bottom: 26px;
+}
+
+.admin-login-card .iit-form-group {
+    margin-bottom: 15px;
+}
+
+.admin-login-card label {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #2f4057;
+    margin-bottom: 6px;
+}
+
+.admin-login-card .form-control {
+    height: 44px;
+    border: 1px solid #dce6f4;
+    background: #fafcfe;
+    border-radius: 7px;
+    font-size: 14px;
+    color: #182a46;
+    box-shadow: none;
+}
+
+.admin-login-card .form-control:focus {
+    border-color: #1e4b9a;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(30, 75, 154, .1);
+}
+
+.admin-login-card .admin-login-row {
+    display: flex;
+    align-items: center;
+    margin: 4px 0 20px;
+}
+
+.admin-login-card .admin-login-row label {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin: 0;
+    font-weight: 500;
+    font-size: 12.5px;
+    color: #5d6f88;
+}
+
+.admin-login-card .admin-login-submit {
+    width: 100%;
+    border: 0;
+    border-radius: 7px;
+    padding: 12px 18px;
+    background: #1e4b9a;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: background-color .2s ease;
+}
+
+.admin-login-card .admin-login-submit:hover {
+    background: #173f80;
+}
+
+.admin-login-back {
+    display: block;
+    text-align: center;
+    margin-top: 20px;
+    padding-top: 18px;
+    border-top: 1px solid #e8eff9;
+    font-size: 13px;
+    color: #5d6f88;
+}
+
+.admin-login-back a {
+    color: #1e4b9a;
+    font-weight: 600;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1199px) {
+    .admin-stat-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 991px) {
+    .admin-sidebar {
+        transform: translateX(-100%);
+        box-shadow: 0 0 50px rgba(24, 42, 70, .18);
+    }
+
+    .admin-sidebar.is-open {
+        transform: translateX(0);
+    }
+
+    .admin-main {
+        margin-left: 0;
+    }
+
+    .admin-burger {
+        display: inline-flex;
+    }
+
+    .admin-sidebar-close {
+        display: inline-flex;
+    }
+
+    .admin-overlay.is-open {
+        display: block;
+    }
+
+    .admin-content {
+        padding: 20px;
+    }
+
+    .admin-topbar {
+        padding: 12px 20px;
+    }
+}
+
+@media (max-width: 767px) {
+    .admin-user-info {
+        display: none;
+    }
+
+    .admin-stat-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-login-card {
+        padding: 28px 22px;
+    }
+}
+
+@media (max-width: 575px) {
+    .admin-topbar-title span {
+        display: none;
+    }
+
+    .admin-content {
+        padding: 16px;
+    }
+}
+
+@media print {
+    .admin-sidebar,
+    .admin-topbar,
+    .admin-footer,
+    .admin-overlay,
+    .iit-flash-wrap,
+    .no-print {
+        display: none !important;
+    }
+
+    .admin-main {
+        margin-left: 0;
+    }
+
+    .admin-content {
+        padding: 0;
+    }
+}
+
+/* Neutralisation des couleurs roses héritées des bibliothèques tierces */
+code,
+kbd,
+.text-pink,
+.btn-pink,
+.badge-pink {
+    color: #1e4b9a;
+}
+
+.bg-pink {
+    background-color: #1e4b9a;
+}
+
+.border-pink {
+    border-color: #1e4b9a;
+}
+
+code,
+kbd {
+    background-color: #eef4fc;
+}
