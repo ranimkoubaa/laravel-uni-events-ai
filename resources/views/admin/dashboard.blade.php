@@ -71,6 +71,89 @@
         @endif
     </div>
 
+    @if ($estAdmin)
+        <div class="admin-card">
+            <div class="admin-card-title">
+                <span>Demandes Organisateurs</span>
+                <a href="{{ route('admin.organizer-requests.index') }}">
+                    Tout afficher <i class="fa fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <div class="admin-tabs">
+                <a href="{{ route('admin.organizer-requests.index', ['status' => 'pending']) }}" class="active">
+                    En attente <span class="admin-nav-count">{{ $organizerRequestCounts['pending'] }}</span>
+                </a>
+                <a href="{{ route('admin.organizer-requests.index', ['status' => 'approved']) }}">
+                    Acceptées <span class="admin-nav-count">{{ $organizerRequestCounts['approved'] }}</span>
+                </a>
+                <a href="{{ route('admin.organizer-requests.index', ['status' => 'rejected']) }}">
+                    Refusées <span class="admin-nav-count">{{ $organizerRequestCounts['rejected'] }}</span>
+                </a>
+            </div>
+
+            @if ($pendingOrganizerRequests->isEmpty())
+                <div class="admin-empty">
+                    <i class="fa fa-user-check"></i>
+                    <p>Aucune demande Organisateur en attente.</p>
+                </div>
+            @else
+                <div class="table-responsive">
+                    <table class="table admin-table">
+                        <thead>
+                            <tr>
+                                <th>Demandeur</th>
+                                <th>Coordonnées</th>
+                                <th>Département / motif</th>
+                                <th>Types d'événements</th>
+                                <th>Date</th>
+                                <th class="text-end">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach ($pendingOrganizerRequests as $organizerRequest)
+                                <tr>
+                                    <td>
+                                        <strong>{{ $organizerRequest->user?->nom_complet ?? 'Utilisateur supprimé' }}</strong>
+                                        <div class="iit-small iit-muted">{{ $organizerRequest->user?->email ?? '—' }}</div>
+                                    </td>
+                                    <td>
+                                        <div class="iit-small">
+                                            <i class="fa fa-phone"></i>
+                                            {{ $organizerRequest->user?->telephone ?: '—' }}
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <strong class="iit-small">{{ $organizerRequest->department }}</strong>
+                                        <div class="organizer-request-motivation">{{ $organizerRequest->motivation }}</div>
+                                    </td>
+                                    <td>
+                                        @forelse ($organizerRequest->event_types_labels as $label)
+                                            <span class="admin-chip">{{ $label }}</span>
+                                        @empty
+                                            <span class="iit-small iit-muted">—</span>
+                                        @endforelse
+                                    </td>
+                                    <td>
+                                        <div>{{ $organizerRequest->created_at?->format('d/m/Y') }}</div>
+                                        <div class="iit-small iit-muted">{{ $organizerRequest->created_at?->format('H:i') }}</div>
+                                    </td>
+                                    <td>
+                                        <div class="admin-actions justify-content-end">
+                                            @include('admin.organizer-requests._actions', [
+                                                'organizerRequest' => $organizerRequest,
+                                            ])
+                                        </div>
+                                    </td>
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                </div>
+            @endif
+        </div>
+    @endif
+
     <div class="row">
         {{-- Prochains événements --}}
         <div class="col-lg-8">

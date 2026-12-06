@@ -35,4 +35,14 @@ return [
         ],
     ],
 
+    'ai_agent' => [
+        'provider' => env('AI_AGENT_PROVIDER', 'gemini'),
+        'api_key' => env('AI_AGENT_API_KEY', env('GEMINI_API_KEY')),
+        'base_url' => env('AI_AGENT_BASE_URL', 'https://generativelanguage.googleapis.com/v1beta/'),
+        'model' => env('AI_AGENT_MODEL', 'gemini-3.5-flash-lite'),
+        'timeout' => (int) env('AI_AGENT_TIMEOUT', 60),
+        'max_iterations' => (int) env('AI_AGENT_MAX_ITERATIONS', 5),
+        'temperature' => (float) env('AI_AGENT_TEMPERATURE', 0.2),
+    ],
+
 ];

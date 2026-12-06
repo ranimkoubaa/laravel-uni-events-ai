@@ -994,3 +994,84 @@ code,
 kbd {
     background-color: #eef4fc;
 }
+
+/* ---------- Demandes Organisateurs ---------- */
+.admin-tabs a {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.admin-tabs a .admin-nav-count {
+    margin-left: 0;
+    min-width: 19px;
+    height: 19px;
+    font-size: 10.5px;
+}
+
+.admin-chip {
+    display: inline-block;
+    padding: 3px 9px;
+    margin: 0 4px 4px 0;
+    border: 1px solid #dbe8f8;
+    border-radius: 20px;
+    background: #eef4fc;
+    color: #1e4b9a;
+    font-size: 10.5px;
+    font-weight: 700;
+}
+
+.organizer-request-motivation {
+    max-width: 300px;
+    margin-top: 3px;
+    font-size: 12px;
+    line-height: 1.5;
+    color: #5d6f88;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.organizer-request-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.admin-mini-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    border: 1px solid #dce6f4;
+    border-radius: 30px;
+    background: #ffffff;
+    color: #50627a;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all .18s;
+}
+
+.admin-mini-btn.accept {
+    border-color: #b9e2da;
+    background: #e8f5f2;
+    color: #146b5f;
+}
+
+.admin-mini-btn.accept:hover {
+    border-color: #1b7f72;
+    background: #d8eee9;
+}
+
+.admin-mini-btn.reject {
+    border-color: #f3c6c4;
+    background: #fdeeee;
+    color: #a12622;
+}
+
+.admin-mini-btn.reject:hover {
+    border-color: #b3261e;
+    background: #f9dddd;
+}

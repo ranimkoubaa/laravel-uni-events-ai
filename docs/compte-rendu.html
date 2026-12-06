@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Compte rendu — IIT Events</title>
+<style>
+    @page {
+        margin: 19mm 16mm 18mm 16mm;
+    }
+
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: "DejaVu Sans", sans-serif;
+        font-size: 9.6pt;
+        line-height: 1.5;
+        color: #24313f;
+        margin: 0;
+    }
+
+    p {
+        margin: 0 0 3.2mm 0;
+        text-align: justify;
+    }
+
+    h1 {
+        font-size: 18pt;
+        color: #123b6d;
+        margin: 0 0 5mm 0;
+        padding-bottom: 2.5mm;
+        border-bottom: 0.7mm solid #2b5fa8;
+        page-break-before: always;
+    }
+
+    h1.first {
+        page-break-before: auto;
+    }
+
+    h2 {
+        font-size: 12.5pt;
+        color: #1e4f8f;
+        margin: 6mm 0 2.5mm 0;
+    }
+
+    h3 {
+        font-size: 10.4pt;
+        color: #123b6d;
+        margin: 4.5mm 0 1.8mm 0;
+    }
+
+    ul, ol {
+        margin: 0 0 3.5mm 0;
+        padding-left: 6mm;
+    }
+
+    li {
+        margin-bottom: 1.1mm;
+    }
+
+    strong {
+        color: #123b6d;
+    }
+
+    .muted {
+        color: #5c6b7a;
+    }
+
+    .small {
+        font-size: 8.4pt;
+    }
+
+    /* ---------- Couverture ---------- */
+
+    .cover {
+        height: 232mm;
+        background: #123b6d;
+        color: #ffffff;
+        padding: 14mm 15mm;
+        border-radius: 3mm;
+        page-break-after: always;
+    }
+
+    .cover-top {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    .cover-top td {
+        vertical-align: middle;
+        color: #ffffff;
+    }
+
+    .cover-logo {
+        width: 30mm;
+    }
+
+    .cover-institute {
+        font-size: 8.6pt;
+        letter-spacing: 0.6pt;
+        line-height: 1.5;
+        color: #cfe0f5;
+        text-transform: uppercase;
+    }
+
+    .cover-rule {
+        height: 0.3mm;
+        background: #4f7fbe;
+        margin: 12mm 0 0 0;
+    }
+
+    .cover-kicker {
+        margin-top: 24mm;
+        font-size: 9pt;
+        letter-spacing: 1.6pt;
+        color: #a9c6ea;
+        text-transform: uppercase;
+    }
+
+    .cover-title {
+        font-size: 32pt;
+        line-height: 1.05;
+        color: #ffffff;
+        margin: 4mm 0 3mm 0;
+    }
+
+    .cover-subtitle {
+        font-size: 12.5pt;
+        line-height: 1.35;
+        color: #dbe8f8;
+        margin-bottom: 10mm;
+    }
+
+    .cover-badge {
+        display: inline-block;
+        background: #2b5fa8;
+        color: #ffffff;
+        font-size: 8.4pt;
+        letter-spacing: 0.8pt;
+        padding: 2mm 4mm;
+        border-radius: 2mm;
+        text-transform: uppercase;
+    }
+
+    .cover-meta {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 12mm;
+    }
+
+    .cover-meta td {
+        vertical-align: top;
+        padding: 2.2mm 0;
+        border-top: 0.25mm solid #3f6da8;
+        color: #ffffff;
+        font-size: 9.4pt;
+    }
+
+    .cover-meta .label {
+        width: 42mm;
+        color: #a9c6ea;
+        font-size: 8.2pt;
+        letter-spacing: 0.5pt;
+        text-transform: uppercase;
+    }
+
+    .cover-footer {
+        margin-top: 10mm;
+        font-size: 8.2pt;
+        color: #a9c6ea;
+    }
+
+    .cover strong {
+        color: #ffffff;
+    }
+
+    /* ---------- Tableaux ---------- */
+
+    table.data {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 2mm 0 5mm 0;
+        font-size: 8.8pt;
+    }
+
+    table.data th {
+        background: #e8f0fa;
+        color: #123b6d;
+        text-align: left;
+        padding: 2mm 2.4mm;
+        border: 0.25mm solid #c3d3e7;
+        font-size: 8.5pt;
+    }
+
+    table.data td {
+        padding: 2mm 2.4mm;
+        border: 0.25mm solid #d5e0ee;
+        vertical-align: top;
+    }
+
+    table.data tr:nth-child(even) td {
+        background: #f7fafd;
+    }
+
+    table.data ul {
+        margin: 0;
+        padding-left: 4mm;
+    }
+
+    table.data li {
+        margin-bottom: 0.6mm;
+    }
+
+    /* ---------- Encadrés ---------- */
+
+    .callout {
+        background: #eef4fc;
+        border-left: 1.4mm solid #2b5fa8;
+        padding: 3mm 4mm;
+        margin: 3mm 0 5mm 0;
+        font-size: 9pt;
+    }
+
+    .callout p:last-child {
+        margin-bottom: 0;
+    }
+
+    .callout-title {
+        color: #123b6d;
+        font-weight: bold;
+        display: block;
+        margin-bottom: 1.2mm;
+    }
+
+    .note {
+        background: #fdf6e8;
+        border-left: 1.4mm solid #d99a1e;
+        padding: 3mm 4mm;
+        margin: 3mm 0 5mm 0;
+        font-size: 9pt;
+    }
+
+    .note p:last-child {
+        margin-bottom: 0;
+    }
+
+    /* ---------- Code / arborescence ---------- */
+
+    pre {
+        font-family: "DejaVu Sans Mono", monospace;
+        font-size: 7.6pt;
+        line-height: 1.4;
+        background: #f4f7fb;
+        border: 0.25mm solid #d5e0ee;
+        padding: 3mm 4mm;
+        margin: 2mm 0 5mm 0;
+        white-space: pre-wrap;
+        color: #24313f;
+    }
+
+    code {
+        font-family: "DejaVu Sans Mono", monospace;
+        font-size: 8.4pt;
+        background: #eef2f8;
+        padding: 0.3mm 1mm;
+        border-radius: 1mm;
+        color: #123b6d;
+    }
+
+    /* ---------- Figures ---------- */
+
+    .figure {
+        margin: 3mm 0 4mm 0;
+        page-break-inside: avoid;
+        text-align: center;
+    }
+
+    .figure img {
+        width: 88%;
+        border: 0.3mm solid #c9d6e6;
+    }
+
+    .figure.portrait img {
+        width: 62mm;
+    }
+
+    .figure .caption {
+        font-size: 8pt;
+        color: #5c6b7a;
+        margin-top: 1.2mm;
+        text-align: center;
+    }
+
+    /* ---------- Diagramme MVC ---------- */
+
+    table.flow {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 2.5mm 0;
+        margin: 3mm 0 5mm 0;
+        font-size: 8.4pt;
+        text-align: center;
+    }
+
+    table.flow td {
+        vertical-align: middle;
+    }
+
+    .flow-box {
+        background: #eef4fc;
+        border: 0.3mm solid #9bb9dd;
+        border-radius: 2mm;
+        padding: 3mm 2mm;
+    }
+
+    .flow-box .step {
+        display: block;
+        font-size: 7pt;
+        letter-spacing: 0.6pt;
+        color: #5c7ca3;
+        text-transform: uppercase;
+        margin-bottom: 1mm;
+    }
+
+    .flow-box strong {
+        display: block;
+        font-size: 8.6pt;
+    }
+
+    .flow-arrow {
+        font-size: 14pt;
+        color: #2b5fa8;
+        font-weight: bold;
+    }
+
+    /* ---------- Sommaire ---------- */
+
+    .toc {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 3mm 0 6mm 0;
+        font-size: 9.6pt;
+    }
+
+    .toc td {
+        padding: 1.6mm 0;
+        border-bottom: 0.2mm dotted #c3d3e7;
+    }
+
+    .toc .num {
+        width: 10mm;
+        color: #2b5fa8;
+        font-weight: bold;
+    }
+
+    .toc .title {
+        color: #24313f;
+    }
+
+    .toc .page {
+        width: 14mm;
+        text-align: right;
+        color: #5c6b7a;
+        font-size: 8.6pt;
+    }
+
+    .pill {
+        display: inline-block;
+        background: #e8f0fa;
+        color: #123b6d;
+        border: 0.25mm solid #c3d3e7;
+        border-radius: 3mm;
+        padding: 0.6mm 2.4mm;
+        font-size: 8pt;
+        margin: 0 1mm 1mm 0;
+    }
+
+    .avoid-break {
+        page-break-inside: avoid;
+    }
+
+    .center {
+        text-align: center;
+    }
+</style>
+</head>
+<body>
+
+<!-- ============================================================ -->
+<!-- COUVERTURE                                                    -->
+<!-- ============================================================ -->
+<div class="cover">
+    <table class="cover-top">
+        <tr>
+            <td class="cover-logo"><img src="embed:public/assets/img/logo-iit-white.png" style="width: 26mm;"></td>
+            <td class="cover-institute">
+                Institut International de Technologie — Sfax<br>
+                Génie Logiciel et Nouvelles Technologies
+            </td>
+        </tr>
+    </table>
+
+    <div class="cover-rule"></div>
+
+    <div class="cover-kicker">Compte rendu de projet</div>
+    <div class="cover-title">IIT Events</div>
+    <div class="cover-subtitle">
+        Plateforme web de gestion, de réservation<br>
+        et d'assistance par intelligence artificielle<br>
+        pour les événements de l'IIT.
+    </div>
+
+    <span class="cover-badge">Laravel · MySQL · laravel/ai · Gemini</span>
+
+    <table class="cover-meta">
+        <tr>
+            <td class="label">Réalisé par</td>
+            <td><strong>Ranim Koubaa</strong></td>
+        </tr>
+        <tr>
+            <td class="label">Classe</td>
+            <td>2ème GLNT</td>
+        </tr>
+        <tr>
+            <td class="label">Année</td>
+            <td>2025 — 2026</td>
+        </tr>
+        <tr>
+            <td class="label">Dépôt GitHub</td>
+            <td>github.com/ranimkoubaa/laravel-uni-events-ai</td>
+        </tr>
+    </table>
+
+    <div class="cover-footer">
+        Document généré en décembre 2026 — captures d'écran réalisées sur l'application en fonctionnement.
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- SOMMAIRE + FICHE TECHNIQUE                                    -->
+<!-- ============================================================ -->
+<h1 class="first">Sommaire et fiche technique</h1>
+
+<table class="toc">
+    <tr><td class="num">1.</td><td class="title">Introduction et objectifs</td><td class="page">4</td></tr>
+    <tr><td class="num">2.</td><td class="title">Analyse des besoins</td><td class="page">5</td></tr>
+    <tr><td class="num">3.</td><td class="title">Architecture technique</td><td class="page">7</td></tr>
+    <tr><td class="num">4.</td><td class="title">Fonctionnalités et parcours utilisateur</td><td class="page">10</td></tr>
+    <tr><td class="num">5.</td><td class="title">Assistant IA avec <code>laravel/ai</code></td><td class="page">18</td></tr>
+    <tr><td class="num">6.</td><td class="title">Sécurité</td><td class="page">22</td></tr>
+    <tr><td class="num">7.</td><td class="title">Performances</td><td class="page">23</td></tr>
+    <tr><td class="num">8.</td><td class="title">Tests et validation</td><td class="page">24</td></tr>
+    <tr><td class="num">9.</td><td class="title">Captures complémentaires</td><td class="page">25</td></tr>
+    <tr><td class="num">10.</td><td class="title">Difficultés rencontrées et solutions</td><td class="page">27</td></tr>
+    <tr><td class="num">11.</td><td class="title">Conclusion et perspectives</td><td class="page">28</td></tr>
+    <tr><td class="num">12.</td><td class="title">Annexes</td><td class="page">29</td></tr>
+</table>
+
+<h2>Fiche technique du projet</h2>
+
+<table class="data">
+    <tr><th style="width: 38mm;">Élément</th><th>Description</th></tr>
+    <tr><td>Intitulé</td><td>IIT Events — plateforme de gestion et de réservation d'événements</td></tr>
+    <tr><td>Étudiante</td><td>Ranim Koubaa — 2ème GLNT</td></tr>
+    <tr><td>Type de projet</td><td>Application web complète (site public, espace participant, espace administration)</td></tr>
+    <tr><td>Framework</td><td>Laravel 13.17 (PHP 8.3, architecture MVC)</td></tr>
+    <tr><td>Base de données</td><td>MySQL — 23 migrations, 15 modèles Eloquent</td></tr>
+    <tr><td>Front-end</td><td>Blade, CSS et JavaScript natifs (aucun build Vite requis)</td></tr>
+    <tr><td>Intelligence artificielle</td><td><code>laravel/ai</code> 1.5 — agent Gemini 3.5 Flash Lite, 8 outils métier</td></tr>
+    <tr><td>Documents</td><td>Badges et certificats PDF (Dompdf), QR codes (Endroid)</td></tr>
+    <tr><td>Tests</td><td>23 tests automatisés — 191 assertions</td></tr>
+    <tr><td>Dépôt</td><td><code>github.com/ranimkoubaa/laravel-uni-events-ai</code></td></tr>
+</table>
+
+<div class="callout">
+    <span class="callout-title">En une phrase</span>
+    <p>
+        IIT Events centralise la publication des événements de l'Institut, l'inscription en ligne
+        avec contrôle de capacité, la génération de badges et de certificats, la gestion
+        administrative et un assistant conversationnel qui répond à partir des données réelles
+        de la base.
+    </p>
+</div>
+
+<!-- ============================================================ -->
+<!-- 1. INTRODUCTION                                               -->
+<!-- ============================================================ -->
+<h1>1. Introduction et objectifs</h1>
+
+<p>
+    L'Institut International de Technologie (IIT) de Sfax organise régulièrement des conférences,
+    des ateliers, des hackathons et des journées carrière. La gestion de ces événements se fait
+    souvent avec des fichiers dispersés, des formulaires papier et des échanges par e-mail.
+    Ce fonctionnement rend difficile le suivi des places disponibles, des inscriptions, des
+    badges et de la présence réelle des participants.
+</p>
+
+<p>
+    Le projet <strong>IIT Events</strong> répond à ce besoin avec une application web unique qui
+    couvre tout le cycle de vie d'un événement : publication, découverte, inscription, paiement
+    éventuel, confirmation, badge, contrôle d'accès et certificat. Une couche d'intelligence
+    artificielle a été ajoutée pour permettre aux visiteurs de poser des questions en langage
+    naturel et d'obtenir des réponses fiables, construites à partir de la base de données.
+</p>
+
+<h2>Objectifs du projet</h2>
+
+<ul>
+    <li><strong>Centraliser</strong> les événements, les intervenants, le programme et les actualités de l'IIT.</li>
+    <li><strong>Simplifier l'inscription</strong> en ligne, avec contrôle de capacité et tarification automatique.</li>
+    <li><strong>Automatiser</strong> la confirmation, le badge nominatif avec QR code et le certificat PDF.</li>
+    <li><strong>Donner aux organisateurs</strong> un tableau de bord pour gérer leurs propres événements.</li>
+    <li><strong>Fournir un assistant IA</strong> capable de rechercher un événement, vérifier une place ou suivre une inscription.</li>
+    <li><strong>Garantir la qualité</strong> par des tests automatisés et une validation stricte des données.</li>
+</ul>
+
+<div class="note">
+    <p>
+        <strong>Périmètre :</strong> l'application est fonctionnelle de bout en bout. Les paiements
+        sont enregistrés avec leur statut réel, mais aucune passerelle bancaire n'est branchée :
+        le règlement est géré hors ligne par l'organisation. Cette limite est assumée et
+        documentée dans les perspectives.
+    </p>
+</div>
+
+<!-- ============================================================ -->
+<!-- 2. ANALYSE DES BESOINS                                        -->
+<!-- ============================================================ -->
+<h1>2. Analyse des besoins</h1>
+
+<h2>2.1 Acteurs et droits</h2>
+
+<table class="data">
+    <tr>
+        <th style="width: 30mm;">Acteur</th>
+        <th>Ce qu'il peut faire</th>
+        <th style="width: 34mm;">Accès</th>
+    </tr>
+    <tr>
+        <td><strong>Visiteur</strong></td>
+        <td>Consulter les événements, les intervenants, le programme, les tarifs et les actualités ; contacter l'IIT ; s'abonner à la newsletter ; utiliser l'assistant IA.</td>
+        <td>Pages publiques</td>
+    </tr>
+    <tr>
+        <td><strong>Participant</strong></td>
+        <td>S'inscrire à un événement, consulter ses inscriptions, télécharger son badge et son certificat, annuler une inscription, gérer son profil.</td>
+        <td>Espace « Mon espace »</td>
+    </tr>
+    <tr>
+        <td><strong>Organisateur</strong></td>
+        <td>Créer et modifier ses propres événements, suivre les inscriptions, générer les badges et certificats, scanner les badges à l'entrée.</td>
+        <td>Espace administration (périmètre limité à ses événements)</td>
+    </tr>
+    <tr>
+        <td><strong>Administrateur</strong></td>
+        <td>Gérer tous les événements, les utilisateurs, les salles, les formules de billets, les demandes d'organisateur et les statistiques globales.</td>
+        <td>Administration complète</td>
+    </tr>
+</table>
+
+<h2>2.2 Fonctionnalités attendues</h2>
+
+<table class="data">
+    <tr><th style="width: 30mm;">Domaine</th><th>Fonctionnalités livrées</th></tr>
+    <tr>
+        <td>Site public</td>
+        <td>Accueil avec statistiques et prochains événements, agenda filtrable (à venir / passés / tous), fiche détaillée, intervenants, programme, tarifs, actualités, contact, newsletter.</td>
+    </tr>
+    <tr>
+        <td>Inscription</td>
+        <td>Choix de l'événement et de la formule, calcul du tarif, contrôle des places, prévention des doublons, confirmation immédiate, badge QR, certificat.</td>
+    </tr>
+    <tr>
+        <td>Espace participant</td>
+        <td>Liste des inscriptions, statuts, téléchargement du badge et du certificat, modification du profil, annulation.</td>
+    </tr>
+    <tr>
+        <td>Administration</td>
+        <td>Tableau de bord, CRUD événements, inscriptions, check-in, badges, certificats, utilisateurs, salles, formules, demandes d'organisateur.</td>
+    </tr>
+    <tr>
+        <td>Assistant IA</td>
+        <td>Recherche d'événements, détails, disponibilité, formules, suivi d'inscription, création et annulation, statistiques pour le staff.</td>
+    </tr>
+</table>
+
+<h2>2.3 Exigences non fonctionnelles</h2>
+
+<table class="data">
+    <tr><th style="width: 34mm;">Exigence</th><th>Réponse apportée</th></tr>
+    <tr><td>Sécurité</td><td>CSRF, validation par FormRequest, hachage des mots de passe, middlewares de rôles, vérification de propriété, limitation de débit.</td></tr>
+    <tr><td>Performance</td><td>Préchargement des agrégats, cache des statistiques d'accueil, index SQL ciblés, transactions courtes.</td></tr>
+    <tr><td>Fiabilité</td><td>Transaction et verrouillage lors de l'inscription, règles métier centralisées, 23 tests automatisés.</td></tr>
+    <tr><td>Maintenabilité</td><td>Architecture MVC, services dédiés, classes d'outils IA séparées, noms explicites, code commenté en français.</td></tr>
+    <tr><td>Utilisabilité</td><td>Interface responsive, messages d'erreur clairs, assistant accessible depuis toutes les pages.</td></tr>
+</table>
+
+<!-- ============================================================ -->
+<!-- 3. ARCHITECTURE                                               -->
+<!-- ============================================================ -->
+<h1>3. Architecture technique</h1>
+
+<p>
+    Le projet suit l'architecture <strong>MVC</strong> de Laravel. Une requête traverse toujours
+    les mêmes couches, ce qui rend le code prévisible et facile à expliquer.
+</p>
+
+<table class="flow">
+    <tr>
+        <td style="width: 23%;"><div class="flow-box"><span class="step">1</span><strong>Navigateur</strong>HTML, CSS, JS</div></td>
+        <td style="width: 4%;" class="flow-arrow">&#8594;</td>
+        <td style="width: 23%;"><div class="flow-box"><span class="step">2</span><strong>Routes</strong><code>routes/web.php</code></div></td>
+        <td style="width: 4%;" class="flow-arrow">&#8594;</td>
+        <td style="width: 23%;"><div class="flow-box"><span class="step">3</span><strong>Contrôleurs</strong>validation + orchestration</div></td>
+        <td style="width: 4%;" class="flow-arrow">&#8594;</td>
+        <td style="width: 19%;"><div class="flow-box"><span class="step">4</span><strong>Modèles</strong>Eloquent + MySQL</div></td>
+    </tr>
+</table>
+
+<p class="center muted small">
+    La réponse remonte ensuite sous forme de vue Blade, de redirection ou de JSON (assistant IA).
+</p>
+
+<h2>3.1 Organisation des dossiers</h2>
+
+<pre>app/
+├── Ai/
+│   ├── Agents/EventAssistant.php        Agent IA (instructions, outils, réglages)
+│   └── Tools/                          8 outils exposés au modèle
+├── Exceptions/AgentException.php        Erreur applicative de l'assistant
+├── Http/
+│   ├── Controllers/                     Contrôleurs publics et participant
+│   ├── Controllers/Admin/               Contrôleurs d'administration
+│   ├── Middleware/                      Filtres de rôles (staff, admin)
+│   └── Requests/                        Validation des formulaires
+├── Models/                              15 modèles Eloquent
+└── Services/
+    ├── Agent/EventAgentService.php      Orchestration de l'assistant
+    └── Agent/EventAgentToolbox.php      Logique métier des outils
+
+config/                                  ai.php, services.php, etc.
+database/migrations/                     23 migrations
+resources/views/                         Vues Blade (public, admin, participant)
+routes/web.php                           80 routes
+tests/Feature/                           23 tests automatisés
+public/assets/                           CSS, JS et images</pre>
+
+<h2>3.2 Flux d'une requête</h2>
+
+<ol>
+    <li>Le navigateur appelle une URL définie dans <code>routes/web.php</code>.</li>
+    <li>Les middlewares vérifient l'authentification et le rôle si nécessaire.</li>
+    <li>Le contrôleur valide les données (FormRequest) puis interroge les modèles.</li>
+    <li>Les modèles appliquent les règles et les scopes (événements publiés, à venir, gérés par l'utilisateur).</li>
+    <li>Le contrôleur renvoie une vue Blade, une redirection ou une réponse JSON.</li>
+</ol>
+
+<h2>3.3 Modèle de données</h2>
+
+<p>
+    La base compte 23 migrations et 15 modèles. Les tables principales et leurs relations sont
+    résumées ci-dessous.
+</p>
+
+<table class="data">
+    <tr><th style="width: 36mm;">Table</th><th>Rôle et relations</th></tr>
+    <tr><td><code>users</code></td><td>Comptes (participant, organisateur, administrateur) ; un organisateur possède plusieurs événements.</td></tr>
+    <tr><td><code>categories</code></td><td>Catégories d'événements (conférence, atelier, hackathon, carrière…).</td></tr>
+    <tr><td><code>events</code></td><td>Événement : titre, slug, dates, lieu, ville, capacité, tarif, statut, ouverture des inscriptions, catégorie, salle, organisateur.</td></tr>
+    <tr><td><code>ticket_types</code></td><td>Formules de billets : nom, prix, nombre maximum de personnes, avantages, activation.</td></tr>
+    <tr><td><code>registrations</code></td><td>Inscription : référence unique, participant, événement, formule, nombre de personnes, montant, statut, paiement, présence.</td></tr>
+    <tr><td><code>badges</code></td><td>Badge nominatif lié à une inscription, avec code QR unique et date de validation.</td></tr>
+    <tr><td><code>certificats</code></td><td>Certificat de participation généré après confirmation de présence.</td></tr>
+    <tr><td><code>event_sessions</code></td><td>Sessions du programme : titre, horaire, salle, intervenant, événement.</td></tr>
+    <tr><td><code>speakers</code></td><td>Intervenants et lien many-to-many avec les événements.</td></tr>
+    <tr><td><code>salles</code></td><td>Salles physiques utilisées par les événements et les sessions.</td></tr>
+    <tr><td><code>posts</code></td><td>Actualités publiées sur le site.</td></tr>
+    <tr><td><code>organizer_requests</code></td><td>Demandes de statut organisateur, validées ou refusées par un administrateur.</td></tr>
+    <tr><td><code>contacts</code>, <code>subscribers</code></td><td>Messages du formulaire de contact et abonnés à la newsletter.</td></tr>
+</table>
+
+<div class="callout">
+    <span class="callout-title">Règle centrale : la capacité</span>
+    <p>
+        Les places restantes ne sont jamais stockées en dur : elles sont calculées à partir de la
+        capacité de l'événement et de la somme des participants des inscriptions actives.
+        Cette règle unique évite les incohérences entre les écrans.
+    </p>
+</div>
+
+<!-- ============================================================ -->
+<!-- 4. FONCTIONNALITÉS                                            -->
+<!-- ============================================================ -->
+<h1>4. Fonctionnalités et parcours utilisateur</h1>
+
+<h2>4.1 Site public</h2>
+
+<p>
+    La page d'accueil présente l'institut, les prochains événements, les intervenants et les
+    chiffres clés. La navigation donne accès à l'agenda, aux fiches événements, aux intervenants,
+    au programme, aux tarifs, aux actualités et au contact. Le bouton <strong>Assistant IA</strong>
+    reste visible en bas à droite sur toutes les pages.
+</p>
+
+<div class="figure">
+    <img src="embed:docs/captures/01-accueil.png">
+    <div class="caption">Figure 1 — Page d'accueil publique et accès à l'assistant IA.</div>
+</div>
+
+<div class="figure">
+    <img src="embed:docs/captures/02-evenements.png">
+    <div class="caption">Figure 2 — Agenda des événements avec filtres « À venir », « Passés » et « Tous ».</div>
+</div>
+
+<div class="figure">
+    <img src="embed:docs/captures/03-evenement-detail.png">
+    <div class="caption">Figure 3 — Fiche détaillée d'un événement : description, intervenants et programme.</div>
+</div>
+
+<h2>4.2 Parcours d'inscription</h2>
+
+<p>
+    Le formulaire d'inscription se déroule en trois étapes : choix de l'événement, choix de la
+    formule, puis informations du participant. Le tarif est calculé automatiquement selon la
+    formule et le nombre de personnes.
+</p>
+
+<div class="figure">
+    <img src="embed:docs/captures/04-inscription-form.png">
+    <div class="caption">Figure 4 — Choix de l'événement et de la formule avec calcul du tarif.</div>
+</div>
+
+<p>
+    À la validation, le contrôleur ouvre une transaction et verrouille l'événement
+    (<code>lockForUpdate</code>). Il vérifie ensuite la capacité restante, l'unicité de l'e-mail
+    pour cet événement et la validité de la formule. L'inscription et le badge sont créés dans la
+    même transaction : soit tout réussit, soit tout est annulé.
+</p>
+
+<div class="figure">
+    <img src="embed:docs/captures/05-confirmation.png">
+    <div class="caption">Figure 5 — Confirmation immédiate avec référence unique et statut de l'inscription.</div>
+</div>
+
+<div class="figure portrait">
+    <img src="embed:docs/captures/14-badge-qr.png">
+    <div class="caption">Figure 6 — Badge nominatif avec QR code, téléchargeable en PDF.</div>
+</div>
+
+<h2>4.3 Espace participant</h2>
+
+<p>
+    Une fois connecté, le participant retrouve ses inscriptions, leur statut, ainsi que les liens
+    vers le détail, le badge et le certificat. Il peut modifier son profil ou annuler une
+    inscription à un événement futur.
+</p>
+
+<div class="figure">
+    <img src="embed:docs/captures/09-mon-espace.png">
+    <div class="caption">Figure 7 — Espace participant « Mon espace ».</div>
+</div>
+
+<h2>4.4 Espace administration</h2>
+
+<p>
+    Le tableau de bord affiche les indicateurs essentiels : nombre d'événements, d'inscriptions,
+    de participants et d'utilisateurs. Les menus donnent accès aux événements, aux inscriptions,
+    aux badges, aux certificats, aux salles, aux formules, aux utilisateurs et aux demandes
+    d'organisateur.
+</p>
+
+<div class="figure">
+    <img src="embed:docs/captures/10-admin-dashboard.png">
+    <div class="caption">Figure 8 — Tableau de bord administrateur.</div>
+</div>
+
+<div class="figure">
+    <img src="embed:docs/captures/11-admin-evenements.png">
+    <div class="caption">Figure 9 — Gestion des événements : recherche, filtre par statut et actions.</div>
+</div>
+
+<div class="figure">
+    <img src="embed:docs/captures/12-admin-inscriptions.png">
+    <div class="caption">Figure 10 — Suivi des inscriptions et des statuts.</div>
+</div>
+
+<div class="figure">
+    <img src="embed:docs/captures/13-admin-badges.png">
+    <div class="caption">Figure 11 — Gestion des badges et accès au scan des entrées.</div>
+</div>
+
+<p>
+    Les organisateurs ne voient que les événements dont ils sont responsables. Ce filtrage est
+    appliqué par le scope <code>managedBy()</code> et vérifié à nouveau dans les contrôleurs
+    avec <code>abort_unless(..., 403)</code>. Un organisateur ne peut donc ni consulter ni
+    modifier les données d'un autre organisateur.
+</p>
+
+<!-- ============================================================ -->
+<!-- 5. ASSISTANT IA                                               -->
+<!-- ============================================================ -->
+<h1>5. Assistant IA avec <code>laravel/ai</code></h1>
+
+<h2>5.1 Choix de la bibliothèque</h2>
+
+<p>
+    L'assistant ne repose pas sur des appels HTTP écrits à la main. Il utilise
+    <strong><code>laravel/ai</code></strong>, le SDK d'intelligence artificielle officiel de
+    Laravel. C'est l'équivalent Laravel de <code>symfony/ai-bundle</code> : il fournit une API
+    unifiée pour plusieurs fournisseurs (Gemini, OpenAI, Anthropic, Groq, xAI, Ollama…), des
+    classes d'agent, des outils typés et un mode de test intégré.
+</p>
+
+<table class="data">
+    <tr><th style="width: 48mm;">Besoin</th><th>Réponse du SDK</th></tr>
+    <tr><td>Agent conversationnel</td><td>Classe <code>EventAssistant</code> qui implémente <code>Agent</code> et <code>HasTools</code>.</td></tr>
+    <tr><td>Appels d'outils</td><td>Classes qui implémentent <code>Laravel\Ai\Contracts\Tool</code>, avec description et schéma JSON.</td></tr>
+    <tr><td>Boucle multi-étapes</td><td>Gérée par le SDK : le modèle demande un outil, reçoit le résultat, puis rédige la réponse.</td></tr>
+    <tr><td>Historique</td><td><code>withMessages()</code> transmet les échanges précédents.</td></tr>
+    <tr><td>Tests</td><td><code>EventAssistant::fake([...])</code> remplace le fournisseur sans appel réseau.</td></tr>
+    <tr><td>Erreurs</td><td>Exceptions dédiées : clé invalide, crédits insuffisants, quota, fournisseur indisponible.</td></tr>
+</table>
+
+<h2>5.2 Architecture de l'assistant</h2>
+
+<table class="flow">
+    <tr>
+        <td style="width: 18%;"><div class="flow-box"><span class="step">1</span><strong>Widget</strong>bulle de chat</div></td>
+        <td style="width: 4%;" class="flow-arrow">&#8594;</td>
+        <td style="width: 20%;"><div class="flow-box"><span class="step">2</span><strong>Contrôleur</strong><code>/agent/chat</code></div></td>
+        <td style="width: 4%;" class="flow-arrow">&#8594;</td>
+        <td style="width: 22%;"><div class="flow-box"><span class="step">3</span><strong>Service</strong>orchestration + erreurs</div></td>
+        <td style="width: 4%;" class="flow-arrow">&#8594;</td>
+        <td style="width: 20%;"><div class="flow-box"><span class="step">4</span><strong>Agent</strong><code>EventAssistant</code></div></td>
+        <td style="width: 4%;" class="flow-arrow">&#8594;</td>
+        <td style="width: 20%;"><div class="flow-box"><span class="step">5</span><strong>Outils</strong>+ base MySQL</div></td>
+    </tr>
+</table>
+
+<pre>app/Ai/Agents/EventAssistant.php     instructions, outils, provider, modèle, timeout
+app/Ai/Tools/EventTool.php           classe de base : délègue à la boîte à outils
+app/Ai/Tools/*.php                   8 outils exposés au modèle
+app/Services/Agent/EventAgentService.php    appelle le SDK et traduit les erreurs
+app/Services/Agent/EventAgentToolbox.php    règles métier et requêtes Eloquent
+app/Http/Controllers/AgentController.php    endpoint POST /agent/chat
+resources/views/partials/agent-chat.blade.php   widget HTML
+public/assets/js/agent-chat.js       historique, envoi, rendu Markdown
+public/assets/css/agent-chat.css     styles du widget</pre>
+
+<h2>5.3 Les outils mis à disposition du modèle</h2>
+
+<table class="data">
+    <tr><th style="width: 42mm;">Outil</th><th>Rôle</th><th style="width: 34mm;">Portée</th></tr>
+    <tr><td><code>search_events</code></td><td>Rechercher des événements par mot-clé, période, catégorie, ville ou gratuité.</td><td>Tous</td></tr>
+    <tr><td><code>get_event_details</code></td><td>Obtenir les détails complets : sessions, intervenants, salle, capacité, places restantes.</td><td>Tous</td></tr>
+    <tr><td><code>check_event_availability</code></td><td>Vérifier la disponibilité pour un nombre de participants et calculer le tarif.</td><td>Tous</td></tr>
+    <tr><td><code>list_ticket_types</code></td><td>Lister les formules actives, leurs tarifs et leurs avantages.</td><td>Tous</td></tr>
+    <tr><td><code>get_registration_status</code></td><td>Consulter le statut d'une inscription, du paiement, de la présence et du badge.</td><td>Tous (e-mail requis pour un visiteur)</td></tr>
+    <tr><td><code>create_registration</code></td><td>Créer une inscription réelle en appliquant les règles de capacité et de validation.</td><td>Tous</td></tr>
+    <tr><td><code>cancel_registration</code></td><td>Annuler une inscription à un événement futur.</td><td>Tous (e-mail requis pour un visiteur)</td></tr>
+    <tr><td><code>get_event_stats</code></td><td>Obtenir les statistiques globales ou par événement.</td><td>Administrateur et organisateur uniquement</td></tr>
+</table>
+
+<p>
+    Les outils ne contiennent pas de logique métier dupliquée : ils délèguent à
+    <code>EventAgentToolbox</code>, qui utilise les mêmes modèles Eloquent et les mêmes règles que
+    le site. Le modèle ne peut donc pas inventer une place, un tarif ou une référence : il lit
+    les données réelles.
+</p>
+
+<h2>5.4 Instructions système</h2>
+
+<p>
+    Le prompt système fixe un cadre strict au modèle :
+</p>
+
+<ol>
+    <li>Utiliser uniquement les outils fournis pour consulter les données.</li>
+    <li>Ne jamais inventer un événement, une date, un tarif, une place ou une statistique.</li>
+    <li>Demander les informations manquantes au lieu de les deviner.</li>
+    <li>Exiger la confirmation des conditions avant toute création d'inscription.</li>
+    <li>Expliquer fidèlement les erreurs métier renvoyées par un outil.</li>
+    <li>Répondre dans la langue de l'utilisateur, de façon claire et concise.</li>
+</ol>
+
+<p>
+    Le contexte utilisateur (nom, rôle, e-mail ou statut de visiteur) est ajouté automatiquement
+    aux instructions. La date du jour est également fournie pour éviter les ambiguïtés sur les
+    événements à venir.
+</p>
+
+<h2>5.5 Déroulement d'une conversation</h2>
+
+<ol>
+    <li>Le widget envoie le message et l'historique à <code>POST /agent/chat</code>.</li>
+    <li><code>EventAgentService</code> vérifie la configuration du fournisseur.</li>
+    <li>Il crée un <code>EventAssistant</code> avec l'utilisateur courant.</li>
+    <li>L'historique est transmis via <code>withMessages()</code>, puis <code>prompt()</code> lance le SDK.</li>
+    <li>Si le modèle demande un outil, le SDK exécute la classe correspondante.</li>
+    <li>L'outil interroge la base et renvoie un résultat JSON au modèle.</li>
+    <li>Le modèle rédige la réponse finale, affichée en Markdown dans le widget.</li>
+</ol>
+
+<div class="figure">
+    <img src="embed:docs/captures/15-assistant-ia.png">
+    <div class="caption">Figure 12 — Assistant IA dans l'interface : question, appel d'outil et réponse formatée.</div>
+</div>
+
+<h2>5.6 Configuration et gestion des erreurs</h2>
+
+<p>
+    Le fournisseur, la clé, l'URL et le modèle sont lus depuis le fichier <code>.env</code>.
+    Passer de Gemini à un autre fournisseur ne demande aucune modification du code.
+</p>
+
+<pre>AI_AGENT_PROVIDER=gemini
+AI_AGENT_API_KEY=...
+AI_AGENT_BASE_URL=https://generativelanguage.googleapis.com/v1beta/
+AI_AGENT_MODEL=gemini-3.5-flash-lite
+AI_AGENT_TIMEOUT=60
+AI_AGENT_MAX_ITERATIONS=5
+AI_AGENT_TEMPERATURE=0.2</pre>
+
+<table class="data">
+    <tr><th style="width: 52mm;">Situation</th><th>Réponse de l'application</th></tr>
+    <tr><td>Clé absente ou invalide, crédits insuffisants</td><td>HTTP 503 avec un message générique, sans exposer les détails du fournisseur.</td></tr>
+    <tr><td>Quota ou limitation de débit</td><td>HTTP 429 avec un message invitant à réessayer.</td></tr>
+    <tr><td>Fournisseur surchargé ou injoignable</td><td>HTTP 502 avec un message d'indisponibilité temporaire.</td></tr>
+    <tr><td>Réponse vide du modèle</td><td>Erreur applicative explicite, journalisée.</td></tr>
+    <tr><td>Erreur métier d'un outil</td><td>Message fidèle renvoyé à l'utilisateur, sans interrompre la conversation.</td></tr>
+</table>
+
+<div class="callout">
+    <span class="callout-title">Sécurité de la clé</span>
+    <p>
+        La clé API reste côté serveur, dans <code>.env</code> (non versionné). Le navigateur ne
+        la voit jamais : il appelle uniquement l'endpoint Laravel <code>/agent/chat</code>,
+        protégé par le jeton CSRF et une limitation de débit de 20 requêtes par minute.
+    </p>
+</div>
+
+<!-- ============================================================ -->
+<!-- 6. SÉCURITÉ                                                   -->
+<!-- ============================================================ -->
+<h1>6. Sécurité</h1>
+
+<table class="data">
+    <tr><th style="width: 46mm;">Mesure</th><th>Mise en œuvre</th></tr>
+    <tr><td>Protection CSRF</td><td>Jeton Laravel sur tous les formulaires et sur les appels <code>fetch</code> du widget.</td></tr>
+    <tr><td>Validation des entrées</td><td>FormRequests dédiés : inscription, connexion, contact, newsletter, agent.</td></tr>
+    <tr><td>Mots de passe</td><td>Hachage avec <code>Hash</code> / cast <code>hashed</code>, jamais stockés en clair.</td></tr>
+    <tr><td>Authentification</td><td>Deux parcours séparés : participant (<code>/connexion</code>) et administration (<code>/admin/login</code>).</td></tr>
+    <tr><td>Rôles</td><td>Middlewares <code>auth</code>, <code>staff</code> et <code>admin</code> ; contrôleurs et vues adaptés au rôle.</td></tr>
+    <tr><td>Cloisonnement</td><td><code>managedBy()</code> et <code>abort_unless(..., 403)</code> pour les organisateurs.</td></tr>
+    <tr><td>Injection SQL</td><td>Requêtes Eloquent et paramètres liés, aucune concaténation de SQL utilisateur.</td></tr>
+    <tr><td>XSS</td><td>Échappement Blade par défaut ; le rendu Markdown de l'assistant est filtré.</td></tr>
+    <tr><td>Limitation de débit</td><td>Connexion 10/min, inscription 15/min, agent 20/min, contact et newsletter 10/min.</td></tr>
+    <tr><td>Fichiers</td><td>Uploads d'images contrôlés (type, taille) et stockage hors des vues.</td></tr>
+    <tr><td>Secrets</td><td>Clé IA et identifiants de base dans <code>.env</code>, exclu du dépôt Git.</td></tr>
+</table>
+
+<!-- ============================================================ -->
+<!-- 7. PERFORMANCES                                               -->
+<!-- ============================================================ -->
+<h1>7. Performances</h1>
+
+<p>
+    Les écrans qui affichent plusieurs événements calculent souvent le nombre d'inscrits et les
+    places restantes. Sans précaution, cela produirait une requête par carte (problème N+1).
+    Trois optimisations ont été mises en place.
+</p>
+
+<h3>Agrégats préchargés</h3>
+<p>
+    Le scope <code>Event::withRegistrationStats()</code> ajoute les compteurs d'inscriptions et de
+    participants à la requête principale. Les cartes réutilisent ensuite ces valeurs sans
+    requête supplémentaire.
+</p>
+
+<h3>Cache des statistiques d'accueil</h3>
+<p>
+    Les chiffres publics de la page d'accueil sont mémorisés pendant cinq minutes avec
+    <code>Cache::remember('home.public_stats', ...)</code>. Ils restent exacts à l'échelle d'une
+    consultation et évitent de recalculer plusieurs agrégats à chaque visite.
+</p>
+
+<h3>Index SQL ciblés</h3>
+<p>
+    Une migration dédiée ajoute les index utilisés par les filtres et les tableaux de bord :
+</p>
+
+<ul>
+    <li><code>registrations(event_id, status)</code> pour les places restantes ;</li>
+    <li><code>registrations(email)</code> pour la recherche d'inscription ;</li>
+    <li><code>registrations(status, checked_in_at)</code> pour les présences ;</li>
+    <li><code>users(is_active)</code> pour les comptes actifs.</li>
+</ul>
+
+<!-- ============================================================ -->
+<!-- 8. TESTS                                                      -->
+<!-- ============================================================ -->
+<h1>8. Tests et validation</h1>
+
+<p>
+    Le projet est couvert par <strong>23 tests automatisés</strong> représentant
+    <strong>191 assertions</strong>. Ils s'exécutent sur une base isolée et ne contactent jamais
+    le vrai fournisseur d'IA.
+</p>
+
+<table class="data">
+    <tr><th style="width: 50mm;">Fichier de test</th><th style="width: 12mm;">Tests</th><th>Ce qui est vérifié</th></tr>
+    <tr>
+        <td><code>AccountRoleWorkflowTest</code></td>
+        <td>10</td>
+        <td>Inscription participant, demande organisateur, validation ou refus par l'admin, cloisonnement entre organisateurs, impossibilité de modifier son rôle via une requête HTTP.</td>
+    </tr>
+    <tr>
+        <td><code>RegistrationConfirmationFlowTest</code></td>
+        <td>2</td>
+        <td>Parcours gratuit complet jusqu'au certificat ; inscription payante avec statut de paiement réel et badge verrouillé.</td>
+    </tr>
+    <tr>
+        <td><code>EventAgentTest</code></td>
+        <td>9</td>
+        <td>Clé absente, validation du message et de l'historique, réponse simulée du SDK, quota fournisseur, outils réels, outils réservés au staff, règles métier et présence du widget.</td>
+    </tr>
+    <tr>
+        <td><code>ExampleTest</code> (Feature et Unit)</td>
+        <td>2</td>
+        <td>La page d'accueil répond correctement et l'environnement de test est opérationnel.</td>
+    </tr>
+</table>
+
+<h3>Commandes de validation</h3>
+
+<pre>php artisan test
+vendor/bin/pint --test
+node --check public/assets/js/agent-chat.js</pre>
+
+<div class="callout">
+    <span class="callout-title">Résultat obtenu</span>
+    <p>
+        23 tests réussis, 191 assertions, aucune erreur. Pint valide le style du code et la
+        syntaxe JavaScript du widget est vérifiée. L'assistant a également été testé en conditions
+        réelles avec le fournisseur Gemini, y compris un appel d'outil sur la base de données.
+    </p>
+</div>
+
+<h3>Tests manuels</h3>
+
+<ul>
+    <li>Connexion participant et consultation de « Mon espace ».</li>
+    <li>Inscription à un événement, affichage de la confirmation et téléchargement du badge.</li>
+    <li>Connexion administrateur et vérification du tableau de bord.</li>
+    <li>Conversation avec l'assistant : réponse simple, puis recherche d'événements avec outil.</li>
+    <li>Vérification du rendu Markdown et de l'absence d'erreur dans la console du navigateur.</li>
+</ul>
+
+<!-- ============================================================ -->
+<!-- 9. CAPTURES COMPLÉMENTAIRES                                   -->
+<!-- ============================================================ -->
+<h1>9. Captures complémentaires</h1>
+
+<p>
+    Cette section regroupe les écrans publics qui complètent la présentation : connexion,
+    programme et intervenants.
+</p>
+
+<div class="figure">
+    <img src="embed:docs/captures/06-connexion.png">
+    <div class="caption">Figure 13 — Page de connexion des participants.</div>
+</div>
+
+<div class="figure">
+    <img src="embed:docs/captures/07-programme.png">
+    <div class="caption">Figure 14 — Programme filtrable par événement.</div>
+</div>
+
+<div class="figure">
+    <img src="embed:docs/captures/08-intervenants.png">
+    <div class="caption">Figure 15 — Annuaire des intervenants et de leurs événements.</div>
+</div>
+
+<!-- ============================================================ -->
+<!-- 10. DIFFICULTÉS                                               -->
+<!-- ============================================================ -->
+<h1>10. Difficultés rencontrées et solutions</h1>
+
+<table class="data">
+    <tr><th style="width: 52mm;">Difficulté</th><th>Solution apportée</th></tr>
+    <tr>
+        <td>Deux inscriptions simultanées sur la dernière place</td>
+        <td>Transaction et <code>lockForUpdate()</code> sur l'événement : la capacité est vérifiée à l'intérieur du verrou.</td>
+    </tr>
+    <tr>
+        <td>Compteurs d'inscriptions répétés sur chaque carte</td>
+        <td>Agrégats préchargés avec <code>withRegistrationStats()</code> et cache des statistiques d'accueil.</td>
+    </tr>
+    <tr>
+        <td>Modèle Gemini indisponible (HTTP 503)</td>
+        <td>Bascule vers un modèle du palier gratuit stable et gestion propre des erreurs fournisseur.</td>
+    </tr>
+    <tr>
+        <td>Erreur SSL lors des appels HTTPS en local</td>
+        <td>Configuration d'un bundle de certificats (<code>cacert.pem</code>) pour cURL et OpenSSL dans XAMPP.</td>
+    </tr>
+    <tr>
+        <td>Passage d'appels HTTP maison au SDK officiel</td>
+        <td>Création d'un agent et de classes d'outils, adaptation du service, remplacement des tests par <code>EventAssistant::fake()</code>.</td>
+    </tr>
+    <tr>
+        <td>Risque d'hallucination de l'assistant</td>
+        <td>Instructions strictes et outils obligatoires : le modèle ne répond qu'à partir de la base réelle.</td>
+    </tr>
+    <tr>
+        <td>Confusion entre les rôles participant et organisateur</td>
+        <td>Deux parcours d'authentification, middlewares dédiés et tests de cloisonnement.</td>
+    </tr>
+</table>
+
+<!-- ============================================================ -->
+<!-- 11. CONCLUSION                                                -->
+<!-- ============================================================ -->
+<h1>11. Conclusion et perspectives</h1>
+
+<p>
+    Le projet IIT Events est une application complète et fonctionnelle. Il couvre le parcours
+    d'un visiteur depuis la découverte d'un événement jusqu'à la réception de son badge et de son
+    certificat, ainsi que le travail quotidien des organisateurs et des administrateurs.
+</p>
+
+<p>
+    L'assistant IA apporte une dimension supplémentaire : il ne se contente pas de générer du
+    texte, il interroge la base à travers des outils et répond avec des données réelles. Le choix
+    de <code>laravel/ai</code> rend cette partie maintenable et testable, tout en restant
+    indépendant du fournisseur.
+</p>
+
+<h2>Compétences mises en œuvre</h2>
+
+<ul>
+    <li>Conception d'une base relationnelle et de ses migrations.</li>
+    <li>Développement Laravel : routes, contrôleurs, modèles, vues Blade, validation, middlewares.</li>
+    <li>Gestion de la concurrence et intégrité des données.</li>
+    <li>Génération de PDF et de QR codes.</li>
+    <li>Intégration d'un SDK d'IA, conception d'outils et gestion des erreurs.</li>
+    <li>Tests automatisés et démarche qualité.</li>
+</ul>
+
+<h2>Perspectives</h2>
+
+<ul>
+    <li>Brancher une passerelle de paiement en ligne (Flouci, Stripe ou PayPal).</li>
+    <li>Envoyer les confirmations et rappels par e-mail ou SMS.</li>
+    <li>Ajouter un scan mobile dédié à l'accueil des participants.</li>
+    <li>Permettre l'export des inscriptions en Excel et des statistiques en PDF.</li>
+    <li>Ajouter une recherche sémantique avancée pour l'assistant (RAG sur les descriptions).</li>
+    <li>Internationaliser l'interface en français, arabe et anglais.</li>
+</ul>
+
+<!-- ============================================================ -->
+<!-- 12. ANNEXES                                                   -->
+<!-- ============================================================ -->
+<h1>12. Annexes</h1>
+
+<h2>12.1 Installation et exécution</h2>
+
+<pre>composer install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate --seed
+php artisan serve</pre>
+
+<p>
+    Le projet utilise MySQL. Les paramètres de connexion se trouvent dans <code>.env</code>.
+    La clé du fournisseur IA se configure avec les variables <code>AI_AGENT_*</code>.
+</p>
+
+<h2>12.2 Comptes de démonstration</h2>
+
+<table class="data">
+    <tr><th style="width: 50mm;">Rôle</th><th>Adresse e-mail</th><th>Mot de passe</th></tr>
+    <tr><td>Administrateur</td><td><code>admin@iit.tn</code></td><td><code>password</code></td></tr>
+    <tr><td>Participant</td><td><code>participant@iit.tn</code></td><td><code>password</code></td></tr>
+    <tr><td>Participante de démonstration</td><td><code>ranimkoubaa2@gmail.com</code></td><td><code>ranim2026</code></td></tr>
+</table>
+
+<div class="note">
+    <p>
+        Ces comptes sont créés par les seeders et destinés uniquement à la démonstration.
+        Ils doivent être supprimés ou leurs mots de passe modifiés avant toute mise en production.
+    </p>
+</div>
+
+<h2>12.3 Commandes utiles</h2>
+
+<table class="data">
+    <tr><th style="width: 62mm;">Commande</th><th>Effet</th></tr>
+    <tr><td><code>php artisan migrate:fresh --seed</code></td><td>Réinitialise la base et recharge les données de démonstration.</td></tr>
+    <tr><td><code>php artisan test</code></td><td>Exécute les 23 tests automatisés.</td></tr>
+    <tr><td><code>vendor/bin/pint</code></td><td>Formate le code PHP selon le style Laravel.</td></tr>
+    <tr><td><code>php artisan route:list</code></td><td>Affiche les 80 routes de l'application.</td></tr>
+    <tr><td><code>php artisan config:clear</code></td><td>Vide le cache de configuration après une modification du <code>.env</code>.</td></tr>
+</table>
+
+<h2>12.4 Arborescence simplifiée des vues</h2>
+
+<pre>resources/views/
+├── layouts/app.blade.php           layout public
+├── layouts/admin.blade.php         layout administration
+├── home/index.blade.php            accueil
+├── events/                         agenda et fiche événement
+├── registrations/                  formulaire, confirmation, badge
+├── account/                        espace participant
+├── admin/                          tableaux de bord et CRUD
+├── partials/agent-chat.blade.php   widget de l'assistant
+└── errors/                         pages 403, 404, 500</pre>
+
+<div class="callout">
+    <p>
+        <strong>Dépôt du projet :</strong>
+        <code>https://github.com/ranimkoubaa/laravel-uni-events-ai</code><br>
+        <strong>Auteure :</strong> Ranim Koubaa — 2ème GLNT — Institut International de Technologie, Sfax.
+    </p>
+</div>
+
+</body>
+</html>

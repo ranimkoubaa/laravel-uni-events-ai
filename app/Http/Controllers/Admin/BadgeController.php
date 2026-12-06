@@ -28,12 +28,18 @@ class BadgeController extends Controller
             ->paginate(15)
             ->withQueryString();
 
-        $visible = Registration::query()->visibleTo($request->user());
+        $registrationStats = Registration::query()
+            ->visibleTo($request->user())
+            ->selectRaw(
+                "SUM(CASE WHEN checked_in_at IS NOT NULL THEN 1 ELSE 0 END) as checked_in,
+                 SUM(CASE WHEN status = 'confirmed' THEN 1 ELSE 0 END) as confirmed",
+            )
+            ->first();
 
         $stats = [
             'total' => Badge::whereHas('registration.event', fn ($query) => $query->managedBy($request->user()))->count(),
-            'checked_in' => (clone $visible)->whereNotNull('checked_in_at')->count(),
-            'confirmed' => (clone $visible)->where('status', 'confirmed')->count(),
+            'checked_in' => (int) ($registrationStats->checked_in ?? 0),
+            'confirmed' => (int) ($registrationStats->confirmed ?? 0),
         ];
 
         return view('admin.badges.index', compact('badges', 'stats'));

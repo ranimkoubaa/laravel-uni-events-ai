@@ -41,7 +41,10 @@ class EventController extends Controller
             'speakers',
             'sessions.speaker',
             'sessions.event',
-        ]);
+        ])->loadSum(
+            ['registrations as registered_people_count' => fn ($query) => $query->where('status', '!=', 'cancelled')],
+            'participants_count',
+        );
 
         $relatedEvents = Event::visibleOnFront()
             ->where('id', '!=', $event->id)

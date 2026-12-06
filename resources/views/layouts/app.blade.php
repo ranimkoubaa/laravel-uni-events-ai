@@ -26,6 +26,7 @@
     <link rel="stylesheet" href="{{ asset('assets/css/slicknav.min.css') }}" type="text/css">
     <link rel="stylesheet" href="{{ asset('assets/css/style.css') }}" type="text/css">
     <link rel="stylesheet" href="{{ asset('assets/css/iit.css') }}" type="text/css">
+    <link rel="stylesheet" href="{{ asset('assets/css/agent-chat.css') }}" type="text/css">
     @stack('styles')
 </head>
 
@@ -43,6 +44,8 @@
 
     @include('layouts.partials.footer')
 
+    @include('partials.agent-chat')
+
     <!-- Js Plugins -->
     <script src="{{ asset('assets/js/jquery-3.3.1.min.js') }}"></script>
     <script src="{{ asset('assets/js/bootstrap.min.js') }}"></script>
@@ -51,6 +54,7 @@
     <script src="{{ asset('assets/js/jquery.slicknav.js') }}"></script>
     <script src="{{ asset('assets/js/owl.carousel.min.js') }}"></script>
     <script src="{{ asset('assets/js/main.js') }}"></script>
+    <script src="{{ asset('assets/js/agent-chat.js') }}" defer></script>
     @stack('scripts')
 </body>
 

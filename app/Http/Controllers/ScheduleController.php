@@ -6,6 +6,7 @@ use App\Models\Event;
 use App\Models\EventSession;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 
 class ScheduleController extends Controller
@@ -38,7 +39,7 @@ class ScheduleController extends Controller
     }
 
     /**
-     * @return Collection<int, array{date: \Illuminate\Support\Carbon, sessions: Collection}>
+     * @return Collection<int, array{date: Carbon, sessions: Collection}>
      */
     public static function groupByDay(Collection $sessions): Collection
     {

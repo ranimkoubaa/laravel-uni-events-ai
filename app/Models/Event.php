@@ -10,7 +10,6 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use Illuminate\Support\Carbon;
 use Illuminate\Support\Str;
 
 class Event extends Model
@@ -61,6 +60,12 @@ class Event extends Model
             'registration_open' => 'boolean',
         ];
     }
+
+    /**
+     * Cache mémoire du nombre de participants inscrits pour cette instance.
+     * Évite de relancer la même requête plusieurs fois par page.
+     */
+    protected ?int $registeredPeopleCountCache = null;
 
     protected static function booted(): void
     {
@@ -197,11 +202,44 @@ class Event extends Model
             : $this->start_date->isPast();
     }
 
+    /**
+     * Précharge le nombre de participants inscrits en une seule requête
+     * pour éviter le N+1 sur les listes d'événements.
+     */
+    public function scopeWithRegistrationStats(Builder $query): Builder
+    {
+        return $query->withSum(
+            ['registrations as registered_people_count' => fn (Builder $query) => $query->where('status', '!=', 'cancelled')],
+            'participants_count',
+        );
+    }
+
     public function registeredPeopleCount(): int
     {
-        return (int) $this->registrations()
+        // Valeur issue de withRegistrationStats() (select subquery).
+        if (array_key_exists('registered_people_count', $this->attributes)) {
+            return (int) $this->attributes['registered_people_count'];
+        }
+
+        // Relation déjà chargée : calcul en mémoire, sans nouvelle requête.
+        if ($this->relationLoaded('registrations')) {
+            return (int) $this->registrations
+                ->where('status', '!=', 'cancelled')
+                ->sum('participants_count');
+        }
+
+        return $this->registeredPeopleCountCache ??= (int) $this->registrations()
             ->where('status', '!=', 'cancelled')
             ->sum('participants_count');
+    }
+
+    /**
+     * Réinitialise le cache si les inscriptions de cet événement changent.
+     */
+    public function forgetRegistrationStats(): void
+    {
+        $this->registeredPeopleCountCache = null;
+        unset($this->attributes['registered_people_count']);
     }
 
     public function remainingSeats(): int

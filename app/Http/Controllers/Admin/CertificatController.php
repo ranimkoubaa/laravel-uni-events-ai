@@ -32,7 +32,11 @@ class CertificatController extends Controller
 
         $stats = [
             'total' => Certificat::whereHas('registration.event', fn ($query) => $query->managedBy($request->user()))->count(),
-            'confirmed' => Registration::query()->visibleTo($request->user())->where('status', 'confirmed')->count(),
+            'eligible' => Registration::query()
+                ->visibleTo($request->user())
+                ->where('status', 'confirmed')
+                ->whereNotNull('checked_in_at')
+                ->count(),
         ];
 
         return view('admin.certificats.index', compact('certificats', 'stats'));
@@ -45,8 +49,8 @@ class CertificatController extends Controller
     {
         $this->abortUnlessManaged($registration);
 
-        if ($registration->status !== 'confirmed') {
-            return back()->with('error', 'Certificat réservé aux inscriptions confirmées.');
+        if (! $registration->canGetCertificate()) {
+            return back()->with('error', 'Certificat disponible uniquement après confirmation de la présence.');
         }
 
         Certificat::genererPour($registration);

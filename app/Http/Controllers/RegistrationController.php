@@ -14,6 +14,8 @@ use Endroid\QrCode\Builder\Builder;
 use Endroid\QrCode\Color\Color;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -24,6 +26,7 @@ class RegistrationController extends Controller
         $events = Event::published()
             ->upcoming()
             ->with('category')
+            ->withRegistrationStats()
             ->orderBy('start_date')
             ->get()
             ->filter(fn (Event $event) => $event->canRegister())
@@ -47,45 +50,90 @@ class RegistrationController extends Controller
     public function store(RegistrationRequest $request): RedirectResponse
     {
         $data = $request->validated();
+        $email = strtolower(trim($data['email']));
 
-        $event = Event::findOrFail($data['event_id']);
-        $ticket = TicketType::findOrFail($data['ticket_type_id']);
+        // Verrouille l'événement le temps de l'inscription pour éviter
+        // la surréservation en cas de requêtes concurrentes.
+        $registration = DB::transaction(function () use ($data, $email): Registration {
+            $event = Event::query()->whereKey($data['event_id'])->lockForUpdate()->firstOrFail();
+            $ticket = TicketType::query()->whereKey($data['ticket_type_id'])->firstOrFail();
 
-        $participants = max(1, (int) $data['participants_count']);
-        $amount = (float) $ticket->price * $participants;
+            $participants = max(1, (int) $data['participants_count']);
 
-        // Une inscription annulée peut être réactivée.
-        $registration = Registration::where('event_id', $event->id)
-            ->where('email', $data['email'])
-            ->where('status', 'cancelled')
-            ->first();
+            if (! $event->canRegister() || ! $ticket->is_active) {
+                throw ValidationException::withMessages([
+                    'event_id' => 'Inscriptions fermées pour cet événement.',
+                ]);
+            }
 
-        $attributes = [
-            'event_id' => $event->id,
-            'ticket_type_id' => $ticket->id,
-            'first_name' => $data['first_name'],
-            'last_name' => $data['last_name'],
-            'email' => strtolower($data['email']),
-            'phone' => $data['phone'],
-            'institution' => $data['institution'] ?? null,
-            'study_level' => $data['study_level'] ?? null,
-            'participants_count' => $participants,
-            'amount' => $amount,
-            'status' => $amount > 0 ? 'pending' : 'confirmed',
-            'payment_status' => 'pending',
-            'message' => $data['message'] ?? null,
-        ];
+            if ($participants > $ticket->max_people) {
+                throw ValidationException::withMessages([
+                    'participants_count' => "{$ticket->name} : {$ticket->max_people} participant(s) max.",
+                ]);
+            }
 
-        // Rattache au compte du participant.
-        if (auth()->check() && auth()->user()->isParticipant()) {
-            $attributes['user_id'] = auth()->id();
-        }
+            $remainingSeats = $event->remainingSeats();
 
-        if ($registration) {
-            $registration->update($attributes);
-        } else {
-            $registration = Registration::create($attributes);
-        }
+            if ($participants > $remainingSeats) {
+                throw ValidationException::withMessages([
+                    'participants_count' => "Plus que {$remainingSeats} place(s).",
+                ]);
+            }
+
+            $alreadyRegistered = $event->registrations()
+                ->where('email', $email)
+                ->where('status', '!=', 'cancelled')
+                ->exists();
+
+            if ($alreadyRegistered) {
+                throw ValidationException::withMessages([
+                    'email' => 'Déjà inscrit à cet événement.',
+                ]);
+            }
+
+            $amount = (float) $ticket->price * $participants;
+
+            // Une inscription annulée peut être réactivée.
+            $registration = Registration::query()
+                ->where('event_id', $event->id)
+                ->where('email', $email)
+                ->where('status', 'cancelled')
+                ->first();
+
+            $attributes = [
+                'event_id' => $event->id,
+                'ticket_type_id' => $ticket->id,
+                'first_name' => $data['first_name'],
+                'last_name' => $data['last_name'],
+                'email' => $email,
+                'phone' => $data['phone'],
+                'institution' => $data['institution'] ?? null,
+                'study_level' => $data['study_level'] ?? null,
+                'participants_count' => $participants,
+                'amount' => $amount,
+                'status' => $amount > 0 ? 'pending' : 'confirmed',
+                'payment_status' => $amount > 0 ? 'pending' : 'paid',
+                'message' => $data['message'] ?? null,
+            ];
+
+            // Rattache au compte du participant.
+            if (auth()->check() && auth()->user()->isParticipant()) {
+                $attributes['user_id'] = auth()->id();
+            }
+
+            if ($registration !== null) {
+                $registration->update($attributes);
+            } else {
+                $registration = Registration::create($attributes);
+            }
+
+            // Le badge est disponible dès que l'inscription est confirmée.
+            if ($registration->status === 'confirmed') {
+                Badge::genererPour($registration);
+            }
+
+            return $registration;
+        });
 
         // Le visiteur garde l'accès via la session.
         if (! auth()->check()) {
@@ -103,7 +151,16 @@ class RegistrationController extends Controller
 
         $registration->load(['event.category', 'ticketType', 'badge', 'certificat']);
 
-        return view('registrations.show', compact('registration'));
+        $badge = null;
+        $qrCode = null;
+
+        if ($registration->status === 'confirmed') {
+            // Filet de sécurité pour les inscriptions créées avant cette amélioration.
+            $badge = $registration->badge ?: Badge::genererPour($registration);
+            $qrCode = $this->qrCodeImage($badge->qr_code);
+        }
+
+        return view('registrations.show', compact('registration', 'badge', 'qrCode'));
     }
 
     /**
@@ -151,7 +208,11 @@ class RegistrationController extends Controller
     {
         $this->abortUnlessAccessible($registration);
 
-        abort_unless($registration->status === 'confirmed', 403, 'Certificat réservé aux inscriptions confirmées.');
+        abort_unless(
+            $registration->canGetCertificate(),
+            403,
+            'Certificat disponible uniquement après confirmation de votre présence par l\'organisateur.',
+        );
 
         $registration->load(['event', 'ticketType']);
         $certificat = $registration->certificat ?: Certificat::genererPour($registration);
@@ -166,7 +227,11 @@ class RegistrationController extends Controller
     {
         $this->abortUnlessAccessible($registration);
 
-        abort_unless($registration->status === 'confirmed', 403, 'Certificat réservé aux inscriptions confirmées.');
+        abort_unless(
+            $registration->canGetCertificate(),
+            403,
+            'Certificat disponible uniquement après confirmation de votre présence par l\'organisateur.',
+        );
 
         $registration->load(['event', 'ticketType']);
         $certificat = $registration->certificat ?: Certificat::genererPour($registration);
@@ -221,7 +286,7 @@ class RegistrationController extends Controller
      */
     protected function qrCodeImage(string $code): string
     {
-        $result = (new Builder())->build(
+        $result = (new Builder)->build(
             data: $code,
             size: 320,
             margin: 0,
@@ -237,7 +302,7 @@ class RegistrationController extends Controller
      */
     protected function pdfResponse(string $html, string $filename, string $paper, string $orientation): Response
     {
-        $options = new Options();
+        $options = new Options;
         $options->set('defaultFont', 'DejaVu Sans');
         $options->set('isRemoteEnabled', true);
         $options->set('chroot', public_path());

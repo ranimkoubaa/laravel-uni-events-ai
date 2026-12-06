@@ -53,6 +53,14 @@ class User extends Authenticatable
         return $this->hasOne(Compte::class);
     }
 
+    /**
+     * Demande de compte Organisateur.
+     */
+    public function organizerRequest(): HasOne
+    {
+        return $this->hasOne(OrganizerRequest::class);
+    }
+
     public function posts(): HasMany
     {
         return $this->hasMany(Post::class);

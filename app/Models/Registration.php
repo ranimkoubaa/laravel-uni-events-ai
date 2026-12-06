@@ -101,6 +101,23 @@ class Registration extends Model
         return $this->checked_in_at !== null;
     }
 
+    /**
+     * Une inscription sans montant dû ne nécessite pas de paiement.
+     * Le montant enregistré reste la source de vérité pour le participant.
+     */
+    public function isFree(): bool
+    {
+        return (float) $this->amount <= 0;
+    }
+
+    /**
+     * Le certificat n'est accessible qu'après validation de la présence.
+     */
+    public function canGetCertificate(): bool
+    {
+        return $this->status === 'confirmed' && $this->isCheckedIn();
+    }
+
     public function getRouteKeyName(): string
     {
         return 'reference';
@@ -136,7 +153,18 @@ class Registration extends Model
 
     public function getPaymentLabelAttribute(): string
     {
+        if ($this->isFree()) {
+            return 'Paiement non requis';
+        }
+
         return self::PAYMENT_STATUSES[$this->payment_status] ?? ucfirst($this->payment_status);
+    }
+
+    public function getAmountLabelAttribute(): string
+    {
+        return $this->isFree()
+            ? 'Gratuit'
+            : number_format((float) $this->amount, 2, ',', ' ').' DT';
     }
 
     public function scopeActive($query)

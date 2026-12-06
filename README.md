@@ -1,58 +1,128 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# IIT Events
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Plateforme web de gestion et de réservation des événements de l'**Institut International de Technologie (IIT) — Sfax**, avec un assistant conversationnel basé sur l'intelligence artificielle.
 
-## About Laravel
+![Page d'accueil](docs/captures/01-accueil.png)
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Fonctionnalités
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+### Site public
+- Accueil avec chiffres clés et prochains événements
+- Agenda filtrable (à venir, passés, tous)
+- Fiche détaillée : description, intervenants, programme, places restantes
+- Annuaire des intervenants, programme, tarifs, actualités, contact, newsletter
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### Inscription et espace participant
+- Inscription en trois étapes avec calcul automatique du tarif
+- Contrôle de capacité et prévention des doublons
+- Transaction et verrouillage pour éviter la surréservation
+- Confirmation immédiate, badge nominatif avec QR code, certificat PDF
+- Espace « Mon espace » : inscriptions, badges, certificats, profil, annulation
 
-## Learning Laravel
+### Administration
+- Tableau de bord et statistiques
+- Gestion des événements, inscriptions, badges et certificats
+- Check-in et scan des badges à l'entrée
+- Gestion des utilisateurs, salles, formules et demandes d'organisateur
+- Cloisonnement : un organisateur ne gère que ses propres événements
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+### Assistant IA
+- Widget de chat disponible sur tout le site
+- Réponses construites à partir de la base réelle via des outils
+- Recherche d'événements, détails, disponibilité, formules, suivi d'inscription
+- Création et annulation d'inscription, statistiques réservées au staff
+- Rendu Markdown, historique de conversation, gestion propre des erreurs
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Stack technique
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+| Élément | Technologie |
+|---|---|
+| Framework | Laravel 13.17 |
+| Langage | PHP 8.3 |
+| Base de données | MySQL |
+| Front-end | Blade, CSS et JavaScript natifs |
+| Intelligence artificielle | [`laravel/ai`](https://github.com/laravel/ai) 1.5 — Gemini 3.5 Flash Lite |
+| PDF / QR | Dompdf, Endroid QR Code |
+| Tests | PHPUnit — 23 tests, 191 assertions |
 
-## Agentic Development
+## Assistant IA
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+L'assistant utilise le SDK officiel **`laravel/ai`**, l'équivalent Laravel de `symfony/ai-bundle`.
 
-```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+```text
+app/Ai/Agents/EventAssistant.php        agent (instructions, outils, réglages)
+app/Ai/Tools/                           8 outils exposés au modèle
+app/Services/Agent/EventAgentService.php    orchestration et erreurs
+app/Services/Agent/EventAgentToolbox.php    règles métier et requêtes Eloquent
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Le modèle ne répond jamais au hasard : il appelle des outils qui interrogent la base de données.
+La clé API reste côté serveur, dans `.env`.
 
-## Contributing
+Configuration :
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```env
+AI_AGENT_PROVIDER=gemini
+AI_AGENT_API_KEY=
+AI_AGENT_BASE_URL=https://generativelanguage.googleapis.com/v1beta/
+AI_AGENT_MODEL=gemini-3.5-flash-lite
+AI_AGENT_TIMEOUT=60
+AI_AGENT_MAX_ITERATIONS=5
+AI_AGENT_TEMPERATURE=0.2
+```
 
-## Code of Conduct
+## Installation
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```bash
+composer install
+cp .env.example .env
+php artisan key:generate
+php artisan migrate --seed
+php artisan serve
+```
 
-## Security Vulnerabilities
+Configurer ensuite la connexion MySQL et la clé du fournisseur IA dans `.env`.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## Comptes de démonstration
 
-## License
+| Rôle | E-mail | Mot de passe |
+|---|---|---|
+| Administrateur | `admin@iit.tn` | `password` |
+| Participant | `participant@iit.tn` | `password` |
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+> Ces comptes sont créés par les seeders et destinés à la démonstration. Ils doivent être modifiés avant toute mise en production.
+
+## Tests
+
+```bash
+php artisan test
+vendor/bin/pint --test
+```
+
+Les tests n'appellent jamais le vrai fournisseur : `EventAssistant::fake([...])` simule les réponses.
+
+## Documentation
+
+- [Compte rendu PDF](docs/compte-rendu-ranim-koubaa.pdf) — analyse, architecture, agent IA, tests et captures
+- [Documentation de l'assistant](docs/assistant-ia.md)
+- [Captures d'écran](docs/captures)
+
+## Structure du projet
+
+```text
+app/
+├── Ai/                  agent et outils IA
+├── Http/Controllers/    contrôleurs publics, participant et admin
+├── Models/              15 modèles Eloquent
+└── Services/Agent/      orchestration et logique métier de l'assistant
+
+database/migrations/     23 migrations
+resources/views/         vues Blade
+routes/web.php           80 routes
+tests/                   23 tests automatisés
+```
+
+## Auteure
+
+**Ranim Koubaa** — 2ème GLNT  
+Institut International de Technologie — Sfax

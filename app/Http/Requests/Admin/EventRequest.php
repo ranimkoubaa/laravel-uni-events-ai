@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Admin;
 
+use App\Models\Event;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
@@ -46,7 +47,7 @@ class EventRequest extends FormRequest
             'capacity' => ['required', 'integer', 'min:1', 'max:100000'],
             'price' => ['required', 'numeric', 'min:0', 'max:99999'],
             'is_free' => ['boolean'],
-            'status' => ['required', Rule::in(array_keys(\App\Models\Event::STATUSES))],
+            'status' => ['required', Rule::in(array_keys(Event::STATUSES))],
             'is_featured' => ['boolean'],
             'registration_open' => ['boolean'],
             'organizer' => ['nullable', 'string', 'max:180'],

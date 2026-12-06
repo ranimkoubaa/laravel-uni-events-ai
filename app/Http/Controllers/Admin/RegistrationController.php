@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Badge;
 use App\Models\Event;
 use App\Models\Registration;
 use Illuminate\Http\RedirectResponse;
@@ -25,14 +26,18 @@ class RegistrationController extends Controller
 
         $events = Event::managedBy($request->user())->orderByDesc('start_date')->get();
 
-        $scoped = Registration::query()->visibleTo($request->user());
+        $statusCounts = Registration::query()
+            ->visibleTo($request->user())
+            ->selectRaw('status, COUNT(*) as aggregate')
+            ->groupBy('status')
+            ->pluck('aggregate', 'status');
 
-        $counts = [
-            'all' => (clone $scoped)->count(),
-            'pending' => (clone $scoped)->where('status', 'pending')->count(),
-            'confirmed' => (clone $scoped)->where('status', 'confirmed')->count(),
-            'cancelled' => (clone $scoped)->where('status', 'cancelled')->count(),
-        ];
+        $counts = ['all' => 0];
+
+        foreach (array_keys(Registration::STATUSES) as $status) {
+            $counts[$status] = (int) ($statusCounts[$status] ?? 0);
+            $counts['all'] += $counts[$status];
+        }
 
         return view('admin.registrations.index', compact('registrations', 'events', 'counts'));
     }
@@ -50,7 +55,7 @@ class RegistrationController extends Controller
     }
 
     /**
-     * Contrôle d'entrée manuel.
+     * Confirmation manuelle de la présence.
      */
     public function checkIn(Registration $registration): RedirectResponse
     {
@@ -67,8 +72,8 @@ class RegistrationController extends Controller
         return back()->with(
             'success',
             $registration->checked_in_at
-                ? 'Entrée validée pour '.$registration->full_name.'.'
-                : 'Entrée annulée pour '.$registration->full_name.'.'
+                ? 'Présence confirmée pour '.$registration->full_name.'.'
+                : 'Confirmation de présence annulée pour '.$registration->full_name.'.'
         );
     }
 
@@ -88,6 +93,10 @@ class RegistrationController extends Controller
         ]);
 
         $registration->update($data);
+
+        if ($registration->status === 'confirmed') {
+            Badge::genererPour($registration);
+        }
 
         return back()->with('success', 'Inscription '.$registration->reference.' mise à jour.');
     }

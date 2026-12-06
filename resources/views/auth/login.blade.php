@@ -11,6 +11,18 @@
                     <h1>Connexion</h1>
                     <p class="auth-sub">Entrez votre e-mail et votre mot de passe.</p>
 
+                    @if (session('organizer_request_submitted'))
+                        <div class="auth-pending-note">
+                            <i class="fa fa-clock-o"></i>
+                            <span>
+                                <strong>Demande Organisateur envoyée.</strong>
+                                Le compte <strong>{{ session('organizer_request_email') }}</strong> est créé et sa
+                                demande est en attente de validation. Vous pouvez vous connecter dès maintenant à
+                                votre espace Participant.
+                            </span>
+                        </div>
+                    @endif
+
                     <form action="{{ route('login.attempt') }}" method="POST">
                         @csrf
 

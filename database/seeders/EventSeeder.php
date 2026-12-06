@@ -6,7 +6,6 @@ use App\Models\Category;
 use App\Models\Event;
 use App\Models\Speaker;
 use Illuminate\Database\Seeder;
-use Illuminate\Support\Carbon;
 
 class EventSeeder extends Seeder
 {

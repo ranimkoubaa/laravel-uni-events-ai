@@ -23,6 +23,37 @@
                 </div>
             </div>
 
+            @if ($organizerRequest)
+                @php
+                    $requestMessage = match ($organizerRequest->status) {
+                        'approved' => 'Votre demande a été acceptée. Votre espace Organisateur est actif.',
+                        'rejected' => 'Votre demande a été refusée. Vous conservez votre compte Participant.',
+                        default => 'Votre demande est en attente de validation par l\'administrateur.',
+                    };
+                @endphp
+
+                <div class="account-request-card is-{{ $organizerRequest->status }}">
+                    <div class="account-request-icon">
+                        <i class="fa {{ $organizerRequest->status === 'rejected' ? 'fa-times-circle' : ($organizerRequest->status === 'approved' ? 'fa-check-circle' : 'fa-hourglass-half') }}"></i>
+                    </div>
+
+                    <div>
+                        <h4>Demande Organisateur</h4>
+                        <p>
+                            Statut :
+                            <span class="iit-badge" style="background: {{ $organizerRequest->status_color }};">
+                                {{ $organizerRequest->status_label }}
+                            </span>
+                        </p>
+                        <p class="iit-small">{{ $requestMessage }}</p>
+                        <p class="iit-small iit-muted">
+                            Département : {{ $organizerRequest->department }}
+                            &middot; Soumise le {{ $organizerRequest->created_at?->format('d/m/Y à H:i') }}
+                        </p>
+                    </div>
+                </div>
+            @endif
+
             <div class="row">
                 <div class="col-lg-12">
                     <div class="account-section-title">
@@ -62,9 +93,11 @@
                                     <a href="{{ route('registrations.badge', $registration) }}" class="is-primary">
                                         <i class="fa fa-qrcode"></i> Badge
                                     </a>
-                                    <a href="{{ route('registrations.certificat', $registration) }}">
-                                        <i class="fa fa-certificate"></i> Certificat
-                                    </a>
+                                    @if ($registration->canGetCertificate())
+                                        <a href="{{ route('registrations.certificat', $registration) }}">
+                                            <i class="fa fa-certificate"></i> Certificat
+                                        </a>
+                                    @endif
                                 @endif
                             </div>
                         </div>

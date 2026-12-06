@@ -86,7 +86,7 @@
 
                         <div class="admin-detail-label">Montant</div>
                         <div class="admin-detail-value">
-                            {{ number_format((float) $registration->amount, 2, ',', ' ') }} DT
+                            {{ $registration->amount_label }}
                             <span class="iit-small iit-muted">({{ $registration->payment_label }})</span>
                         </div>
                     </div>
@@ -98,14 +98,14 @@
                         <div class="admin-detail-label">Date de l'événement</div>
                         <div class="admin-detail-value">{{ $registration->event?->date_label ?? '—' }}</div>
 
-                        <div class="admin-detail-label">Contrôle d'accès</div>
+                        <div class="admin-detail-label">Présence</div>
                         <div class="admin-detail-value">
-                            @if ($registration->checked_in_at)
+                            @if ($registration->isCheckedIn())
                                 <span class="admin-badge" style="background:#1b7f72;">
-                                    Entrée validée à {{ $registration->checked_in_at->format('H:i') }}
+                                    Confirmée à {{ $registration->checked_in_at->format('H:i') }}
                                 </span>
                             @else
-                                <span class="admin-badge" style="background:#adb5bd;">Non validée</span>
+                                <span class="admin-badge" style="background:#adb5bd;">En attente de confirmation</span>
                             @endif
                         </div>
                     </div>
@@ -146,7 +146,7 @@
                     @csrf
                     <button type="submit" class="iit-btn-outline">
                         <i class="fa fa-sign-in"></i>
-                        {{ $registration->checked_in_at ? 'Annuler le contrôle d\'entrée' : 'Valider l\'entrée' }}
+                        {{ $registration->isCheckedIn() ? 'Annuler la confirmation de présence' : 'Confirmer la présence' }}
                     </button>
                 </form>
             </div>
@@ -204,7 +204,7 @@
                         </div>
 
                         <div class="d-flex" style="gap:8px;flex-wrap:wrap;margin-top:12px;">
-                            @if ($registration->status === 'confirmed')
+                            @if ($registration->canGetCertificate())
                                 <form action="{{ route('admin.certificats.generer', $registration) }}" method="POST">
                                     @csrf
                                     <button type="submit" class="iit-btn-outline">
@@ -220,7 +220,7 @@
                                     <i class="fa fa-file-pdf-o"></i> PDF
                                 </a>
                             @else
-                                <span class="iit-small iit-muted">Inscription confirmée requise.</span>
+                                <span class="iit-small iit-muted">Confirmation de la présence requise.</span>
                             @endif
                         </div>
                     </div>
@@ -236,7 +236,7 @@
                         @csrf
                         <button type="submit" class="iit-btn-outline iit-btn-block">
                             <i class="fa fa-sign-in"></i>
-                            {{ $registration->checked_in_at ? 'Annuler le contrôle d\'entrée' : 'Valider l\'entrée' }}
+                            {{ $registration->isCheckedIn() ? 'Annuler la confirmation de présence' : 'Confirmer la présence' }}
                         </button>
                     </form>
 

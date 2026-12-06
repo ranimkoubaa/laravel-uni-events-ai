@@ -18,6 +18,7 @@
     <!-- Styles IIT Events -->
     <link href="{{ asset('assets/css/iit.css') }}" rel="stylesheet">
     <link href="{{ asset('assets/css/admin.css') }}" rel="stylesheet">
+    <link href="{{ asset('assets/css/agent-chat.css') }}" rel="stylesheet">
     @stack('styles')
 </head>
 
@@ -26,6 +27,9 @@
     @php
         $utilisateur = auth()->user();
         $estAdmin = $utilisateur?->isAdmin() ?? false;
+        $demandesOrganisateursEnAttente = $estAdmin
+            ? \App\Models\OrganizerRequest::pending()->count()
+            : 0;
     @endphp
 
     <div class="admin-shell">
@@ -73,6 +77,13 @@
                     <span class="admin-nav-label">Administration</span>
                     <a href="{{ route('admin.users.index') }}" class="{{ request()->routeIs('admin.users.*') ? 'active' : '' }}">
                         <i class="bx bx-user-circle"></i><span>Utilisateurs</span>
+                    </a>
+                    <a href="{{ route('admin.organizer-requests.index') }}"
+                        class="{{ request()->routeIs('admin.organizer-requests.*') ? 'active' : '' }}">
+                        <i class="bx bx-user-plus"></i><span>Demandes Organisateurs</span>
+                        @if ($demandesOrganisateursEnAttente > 0)
+                            <span class="admin-nav-count">{{ $demandesOrganisateursEnAttente }}</span>
+                        @endif
                     </a>
                 @endif
 
@@ -144,6 +155,8 @@
         @csrf
     </form>
 
+    @include('partials.agent-chat')
+
     <script src="{{ asset('assets/rocker/js/jquery.min.js') }}"></script>
     <script src="{{ asset('assets/rocker/js/bootstrap.bundle.min.js') }}"></script>
     <script>
@@ -175,6 +188,7 @@
             }, 6000);
         })();
     </script>
+    <script src="{{ asset('assets/js/agent-chat.js') }}" defer></script>
     @stack('scripts')
 </body>
 

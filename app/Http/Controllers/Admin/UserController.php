@@ -34,12 +34,16 @@ class UserController extends Controller
             ->paginate(12)
             ->withQueryString();
 
-        $counts = [
-            'all' => User::count(),
-            'administrateur' => User::where('role', 'administrateur')->count(),
-            'organisateur' => User::where('role', 'organisateur')->count(),
-            'participant' => User::where('role', 'participant')->count(),
-        ];
+        $roleCounts = User::query()
+            ->selectRaw('role, COUNT(*) as aggregate')
+            ->groupBy('role')
+            ->pluck('aggregate', 'role');
+
+        $counts = ['all' => (int) $roleCounts->sum()];
+
+        foreach (array_keys(User::ROLES) as $role) {
+            $counts[$role] = (int) ($roleCounts[$role] ?? 0);
+        }
 
         return view('admin.users.index', compact('users', 'counts'));
     }

@@ -7,7 +7,7 @@
     <div class="admin-page-head">
         <div>
             <h2>Certificats de participation</h2>
-            <p>Créés pour les inscriptions confirmées.</p>
+            <p>Créés après confirmation de la présence des participants.</p>
         </div>
         <a href="{{ route('admin.registrations.index', ['status' => 'confirmed']) }}" class="primary-btn">
             <i class="fa fa-ticket"></i> Inscriptions confirmées
@@ -21,7 +21,7 @@
         </div>
         <div class="admin-stat">
             <div class="admin-stat-icon" style="background:#1b7f72;"><i class="fa fa-check"></i></div>
-            <div><strong>{{ $stats['confirmed'] }}</strong><span>Participants confirmés</span></div>
+            <div><strong>{{ $stats['eligible'] }}</strong><span>Présences confirmées</span></div>
         </div>
     </div>
 

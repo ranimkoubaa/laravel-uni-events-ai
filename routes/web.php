@@ -1,24 +1,26 @@
 <?php
 
 use App\Http\Controllers\AccountController;
-use App\Http\Controllers\ContactController;
-use App\Http\Controllers\NewsletterController;
-use App\Http\Controllers\PricingController;
-use App\Http\Controllers\PostController;
-use App\Http\Controllers\ScheduleController;
-use App\Http\Controllers\SpeakerController;
 use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\BadgeController as AdminBadgeController;
 use App\Http\Controllers\Admin\CertificatController as AdminCertificatController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\EventController as AdminEventController;
+use App\Http\Controllers\Admin\OrganizerRequestController as AdminOrganizerRequestController;
 use App\Http\Controllers\Admin\RegistrationController as AdminRegistrationController;
 use App\Http\Controllers\Admin\SalleController as AdminSalleController;
 use App\Http\Controllers\Admin\TicketTypeController as AdminTicketTypeController;
 use App\Http\Controllers\Admin\UserController as AdminUserController;
+use App\Http\Controllers\AgentController;
+use App\Http\Controllers\ContactController;
 use App\Http\Controllers\EventController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\NewsletterController;
+use App\Http\Controllers\PostController;
+use App\Http\Controllers\PricingController;
 use App\Http\Controllers\RegistrationController;
+use App\Http\Controllers\ScheduleController;
+use App\Http\Controllers\SpeakerController;
 use Illuminate\Support\Facades\Route;
 
 // Routes publiques
@@ -54,6 +56,12 @@ Route::post('/contact', [ContactController::class, 'store'])
 Route::post('/newsletter', [NewsletterController::class, 'subscribe'])
     ->middleware('throttle:10,1')
     ->name('newsletter.subscribe');
+
+// Assistant IA
+
+Route::post('/agent/chat', [AgentController::class, 'chat'])
+    ->middleware('throttle:20,1')
+    ->name('agent.chat');
 
 // Compte participant
 
@@ -130,6 +138,13 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::resource('tickets', AdminTicketTypeController::class)
             ->parameters(['tickets' => 'ticket'])
             ->except(['show']);
+
+        Route::get('organizer-requests', [AdminOrganizerRequestController::class, 'index'])
+            ->name('organizer-requests.index');
+        Route::patch('organizer-requests/{organizerRequest}/approve', [AdminOrganizerRequestController::class, 'approve'])
+            ->name('organizer-requests.approve');
+        Route::patch('organizer-requests/{organizerRequest}/reject', [AdminOrganizerRequestController::class, 'reject'])
+            ->name('organizer-requests.reject');
 
         Route::patch('users/{user}/toggle', [AdminUserController::class, 'toggle'])->name('users.toggle');
         Route::resource('users', AdminUserController::class)->except(['show']);

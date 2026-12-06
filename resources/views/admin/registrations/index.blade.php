@@ -83,7 +83,7 @@
                             <th>Formule</th>
                             <th>Montant</th>
                             <th>Statut</th>
-                            <th>Entrée</th>
+                            <th>Présence</th>
                             <th class="text-end">Actions</th>
                         </tr>
                     </thead>
@@ -97,7 +97,7 @@
                                 </td>
                                 <td>{{ $registration->event?->title ?? '—' }}</td>
                                 <td>{{ $registration->ticketType?->name ?? '—' }}</td>
-                                <td>{{ number_format((float) $registration->amount, 2, ',', ' ') }} DT</td>
+                                <td>{{ $registration->amount_label }}</td>
                                 <td>
                                     <span class="admin-badge" style="background: {{ $registration->status_color }};">
                                         {{ $registration->status_label }}
@@ -105,10 +105,10 @@
                                     <div class="iit-small iit-muted">{{ $registration->payment_label }}</div>
                                 </td>
                                 <td>
-                                    @if ($registration->checked_in_at)
-                                        <span class="admin-badge" style="background:#1b7f72;">Validée</span>
+                                    @if ($registration->isCheckedIn())
+                                        <span class="admin-badge" style="background:#1b7f72;">Confirmée</span>
                                     @else
-                                        <span class="admin-badge" style="background:#adb5bd;">—</span>
+                                        <span class="admin-badge" style="background:#adb5bd;">En attente</span>
                                     @endif
                                 </td>
                                 <td>

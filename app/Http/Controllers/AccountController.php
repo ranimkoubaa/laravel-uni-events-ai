@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Compte;
+use App\Models\OrganizerRequest;
 use App\Models\Registration;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
@@ -66,33 +67,45 @@ class AccountController extends Controller
 
     public function register(Request $request): RedirectResponse
     {
+        // Le type de compte est un choix d'inscription, jamais un rôle accordé directement.
+        $request->merge([
+            'account_type' => $request->input('account_type', 'participant'),
+        ]);
+
         $data = $request->validate([
+            'account_type' => ['required', Rule::in(['participant', 'organisateur'])],
             'name' => ['required', 'string', 'max:100'],
             'prenom' => ['required', 'string', 'max:100'],
             'email' => ['required', 'email', 'max:150', 'unique:users,email'],
-            'telephone' => ['required', 'string', 'max:30'],
-            'date_naissance' => ['nullable', 'date', 'before:today'],
-            'adresse' => ['nullable', 'string', 'max:255'],
             'password' => ['required', 'string', 'min:8', 'confirmed'],
+            'telephone' => ['nullable', 'required_if:account_type,organisateur', 'string', 'max:30'],
+            'department' => ['nullable', 'required_if:account_type,organisateur', 'string', 'max:150'],
+            'motivation' => ['nullable', 'required_if:account_type,organisateur', 'string', 'min:20', 'max:2000'],
+            'event_types' => ['nullable', 'required_if:account_type,organisateur', 'array', 'min:1'],
+            'event_types.*' => ['string', Rule::in(array_keys(OrganizerRequest::EVENT_TYPES))],
         ], [], [
+            'account_type' => 'type de compte',
             'name' => 'nom',
             'prenom' => 'prénom',
             'email' => 'adresse e-mail',
-            'telephone' => 'téléphone',
-            'date_naissance' => 'date de naissance',
-            'adresse' => 'adresse',
             'password' => 'mot de passe',
+            'telephone' => 'téléphone',
+            'department' => 'département / spécialité',
+            'motivation' => 'motif de la demande',
+            'event_types' => 'types d\'événements',
+            'event_types.*' => 'type d\'événement',
         ]);
 
-        $user = DB::transaction(function () use ($data) {
+        $isOrganizerRequest = $data['account_type'] === 'organisateur';
+
+        $user = DB::transaction(function () use ($data, $isOrganizerRequest) {
             $user = User::create([
                 'name' => $data['name'],
                 'prenom' => $data['prenom'],
                 'email' => strtolower($data['email']),
                 'password' => $data['password'],
-                'telephone' => $data['telephone'],
-                'date_naissance' => $data['date_naissance'] ?? null,
-                'adresse' => $data['adresse'] ?? null,
+                'telephone' => $isOrganizerRequest ? $data['telephone'] : null,
+                // Un demandeur Organisateur reste Participant jusqu'à validation.
                 'role' => 'participant',
                 'is_admin' => false,
                 'is_active' => true,
@@ -100,13 +113,32 @@ class AccountController extends Controller
 
             Compte::create([
                 'user_id' => $user->id,
-                'profil' => 'Participant',
+                'profil' => $isOrganizerRequest ? 'Organisateur (en attente)' : 'Participant',
                 'date_creation' => now(),
                 'etat' => 'actif',
             ]);
 
+            if ($isOrganizerRequest) {
+                OrganizerRequest::create([
+                    'user_id' => $user->id,
+                    'department' => $data['department'],
+                    'motivation' => $data['motivation'],
+                    'event_types' => array_values($data['event_types']),
+                    'status' => OrganizerRequest::STATUS_PENDING,
+                ]);
+            }
+
             return $user;
         });
+
+        if ($isOrganizerRequest) {
+            // Aucune connexion ni permission Organisateur avant validation par l'administrateur.
+            return redirect()
+                ->route('login')
+                ->with('success', 'Votre demande Organisateur a bien été envoyée. Elle est en attente de validation par l\'administrateur.')
+                ->with('organizer_request_submitted', true)
+                ->with('organizer_request_email', $user->email);
+        }
 
         Auth::login($user);
         $request->session()->regenerate();
@@ -132,7 +164,9 @@ class AccountController extends Controller
             ->latest()
             ->get();
 
-        return view('account.dashboard', compact('user', 'registrations'));
+        $organizerRequest = $user->organizerRequest;
+
+        return view('account.dashboard', compact('user', 'registrations', 'organizerRequest'));
     }
 
     public function profile(): View|RedirectResponse
