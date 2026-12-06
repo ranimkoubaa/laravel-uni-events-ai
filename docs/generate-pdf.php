@@ -74,11 +74,11 @@ $canvas->page_script(function (
         return;
     }
 
-    $pdf->text(45, 27, 'IIT Events — Compte rendu de projet', $bold, 7.8, [0.28, 0.35, 0.43]);
-    $pdf->text(438, 27, 'Ranim Koubaa — 2ème GLNT', $font, 7.8, [0.38, 0.45, 0.52]);
+    $pdf->text(45, 27, 'IIT Events : compte rendu de projet', $bold, 7.8, [0.28, 0.35, 0.43]);
+    $pdf->text(438, 27, 'Ranim Koubaa, 2ème GLNT', $font, 7.8, [0.38, 0.45, 0.52]);
     $pdf->line(45, 35, 550, 35, [0.76, 0.84, 0.92], 0.6);
 
-    $pdf->text(45, 822, 'Institut International de Technologie — Sfax', $font, 7.2, [0.45, 0.51, 0.58]);
+    $pdf->text(45, 822, 'Institut International de Technologie, Sfax', $font, 7.2, [0.45, 0.51, 0.58]);
     $pdf->text(505, 822, $pageNumber.' / '.$pageCount, $font, 7.2, [0.45, 0.51, 0.58]);
 });
 

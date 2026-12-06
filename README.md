@@ -1,6 +1,6 @@
 # IIT Events
 
-Plateforme web de gestion et de réservation des événements de l'**Institut International de Technologie (IIT) — Sfax**, avec un assistant conversationnel basé sur l'intelligence artificielle.
+Plateforme web de gestion et de réservation des événements de l'**Institut International de Technologie (IIT), Sfax**, avec un assistant conversationnel basé sur l'intelligence artificielle.
 
 ![Page d'accueil](docs/captures/01-accueil.png)
 
@@ -41,9 +41,9 @@ Plateforme web de gestion et de réservation des événements de l'**Institut In
 | Langage | PHP 8.3 |
 | Base de données | MySQL |
 | Front-end | Blade, CSS et JavaScript natifs |
-| Intelligence artificielle | [`laravel/ai`](https://github.com/laravel/ai) 1.5 — Gemini 3.5 Flash Lite |
+| Intelligence artificielle | [`laravel/ai`](https://github.com/laravel/ai) 1.5 : Gemini 3.5 Flash Lite |
 | PDF / QR | Dompdf, Endroid QR Code |
-| Tests | PHPUnit — 23 tests, 191 assertions |
+| Tests | PHPUnit : 23 tests, 191 assertions |
 
 ## Assistant IA
 
@@ -103,7 +103,7 @@ Les tests n'appellent jamais le vrai fournisseur : `EventAssistant::fake([...])`
 
 ## Documentation
 
-- [Compte rendu PDF](docs/compte-rendu-ranim-koubaa.pdf) — analyse, architecture, agent IA, tests et captures
+- [Compte rendu PDF](docs/compte-rendu-ranim-koubaa.pdf) : analyse, architecture, agent IA, tests et captures
 - [Documentation de l'assistant](docs/assistant-ia.md)
 - [Captures d'écran](docs/captures)
 
@@ -124,5 +124,5 @@ tests/                   23 tests automatisés
 
 ## Auteure
 
-**Ranim Koubaa** — 2ème GLNT  
-Institut International de Technologie — Sfax
+**Ranim Koubaa**, 2ème GLNT  
+Institut International de Technologie, Sfax

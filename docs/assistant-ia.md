@@ -1,4 +1,4 @@
-# Assistant IA — `laravel/ai`
+# Assistant IA avec `laravel/ai`
 
 L'assistant conversationnel du site est construit avec **`laravel/ai`**, le SDK officiel
 d'intelligence artificielle de Laravel. C'est l'équivalent Laravel de `symfony/ai-bundle` :
